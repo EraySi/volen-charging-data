@@ -5,13 +5,67 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Volen Şarj Veritabanı (Tablo Görünümü)</title>
   <style>
+    :root, [data-theme="dark"] {
+      --bg: #0D1117;
+      --toolbar-bg: #161B22;
+      --header-bg: #161B22;
+      --header-hover: #21262D;
+      --row-alt: #11161E;
+      --row-hover: #142820;
+      --input-bg: #0D1117;
+      --border: #262C36;
+      --border-strong: #343C48;
+      --ink: #E6EDF3;
+      --ink-2: #9AA5B4;
+      --accent: #22C58B;
+      --accent-hover: #1AA874;
+      --link: #58A6FF;
+      --null: #F87171;
+      --tag-hpc-bg: rgba(34, 197, 139, 0.16);
+      --tag-hpc-ink: #34D399;
+      --tag-dc-bg: rgba(245, 158, 11, 0.16);
+      --tag-dc-ink: #FBBF24;
+      --tag-ac-bg: rgba(56, 189, 248, 0.16);
+      --tag-ac-ink: #38BDF8;
+      --tab-bg: #1B212A;
+      --tab-active-bg: #0D1117;
+      --btn-active-bg: #E6EDF3;
+      --btn-active-ink: #0D1117;
+    }
+    [data-theme="light"] {
+      --bg: #FFFFFF;
+      --toolbar-bg: #F6F8FA;
+      --header-bg: #F0F3F6;
+      --header-hover: #E4E9EE;
+      --row-alt: #FAFBFD;
+      --row-hover: #EAF6EE;
+      --input-bg: #FFFFFF;
+      --border: #E2E6EA;
+      --border-strong: #C6CDD5;
+      --ink: #1F2328;
+      --ink-2: #57606A;
+      --accent: #107C41;
+      --accent-hover: #0D6535;
+      --link: #0969DA;
+      --null: #B42318;
+      --tag-hpc-bg: #DCFCE7;
+      --tag-hpc-ink: #166534;
+      --tag-dc-bg: #FEF3C7;
+      --tag-dc-ink: #92400E;
+      --tag-ac-bg: #E0F2FE;
+      --tag-ac-ink: #075985;
+      --tab-bg: #E7ECF0;
+      --tab-active-bg: #FFFFFF;
+      --btn-active-bg: #1F2328;
+      --btn-active-ink: #FFFFFF;
+    }
     * { box-sizing: border-box; }
     html, body { height: 100%; margin: 0; }
     body {
       display: flex;
       flex-direction: column;
-      background: #FFFFFF;
-      color: #1F2328;
+      background: var(--bg);
+      color: var(--ink);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
       font-size: 13px;
     }
@@ -22,34 +76,34 @@
       align-items: center;
       gap: 8px;
       padding: 8px 12px;
-      background: #F6F8FA;
-      border-bottom: 1px solid #D0D7DE;
+      background: var(--toolbar-bg);
+      border-bottom: 1px solid var(--border-strong);
     }
     .brand-title {
       font-weight: 700;
       font-size: 13.5px;
-      color: #107C41; /* Excel green accent */
+      color: var(--accent);
       margin-right: 4px;
     }
     .sep {
       width: 1px;
       height: 20px;
-      background: #D0D7DE;
+      background: var(--border-strong);
     }
     select, input[type="search"], button {
       height: 30px;
       padding: 0 9px;
-      border: 1px solid #C6CDD5;
+      border: 1px solid var(--border-strong);
       border-radius: 4px;
-      background: #FFFFFF;
-      color: #1F2328;
+      background: var(--input-bg);
+      color: var(--ink);
       font: inherit;
       font-size: 12.5px;
     }
     select:focus, input[type="search"]:focus {
       outline: none;
-      border-color: #107C41;
-      box-shadow: 0 0 0 2px rgba(16, 124, 65, 0.14);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(34, 197, 139, 0.18);
     }
     input[type="search"] {
       min-width: 210px;
@@ -59,17 +113,19 @@
       cursor: pointer;
       font-weight: 500;
     }
-    button:hover { background: #EEF2F6; }
+    button:hover { background: var(--header-hover); }
     button.primary {
-      background: #107C41;
-      border-color: #107C41;
-      color: #FFFFFF;
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #07080A;
+      font-weight: 600;
     }
-    button.primary:hover { background: #0D6535; }
+    [data-theme="light"] button.primary { color: #FFFFFF; }
+    button.primary:hover { background: var(--accent-hover); }
     button.active {
-      background: #1F2328;
-      border-color: #1F2328;
-      color: #FFFFFF;
+      background: var(--btn-active-bg);
+      border-color: var(--btn-active-bg);
+      color: var(--btn-active-ink);
     }
 
     /* Formula / status bar */
@@ -80,27 +136,27 @@
       justify-content: space-between;
       gap: 10px;
       padding: 5px 12px;
-      background: #FFFFFF;
-      border-bottom: 1px solid #D0D7DE;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border-strong);
       font-size: 12px;
-      color: #57606A;
+      color: var(--ink-2);
     }
     .formulabar code {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      color: #0969DA;
-      background: #F6F8FA;
+      color: var(--link);
+      background: var(--toolbar-bg);
       padding: 1px 6px;
       border-radius: 3px;
-      border: 1px solid #E1E4E8;
+      border: 1px solid var(--border);
     }
-    .formulabar a { color: #0969DA; text-decoration: none; }
+    .formulabar a { color: var(--link); text-decoration: none; }
     .formulabar a:hover { text-decoration: underline; }
 
     /* Spreadsheet grid container */
     .grid-wrap {
       flex: 1;
       overflow: auto;
-      background: #FFFFFF;
+      background: var(--bg);
     }
     table {
       width: 100%;
@@ -112,22 +168,22 @@
       position: sticky;
       top: 0;
       z-index: 2;
-      background: #F0F3F6;
-      color: #24292F;
+      background: var(--header-bg);
+      color: var(--ink);
       font-weight: 600;
       text-align: left;
       padding: 7px 10px;
-      border-right: 1px solid #D0D7DE;
-      border-bottom: 2px solid #BCC4CC;
+      border-right: 1px solid var(--border);
+      border-bottom: 2px solid var(--border-strong);
       white-space: nowrap;
       user-select: none;
     }
     thead th.sortable { cursor: pointer; }
-    thead th.sortable:hover { background: #E4E9EE; }
+    thead th.sortable:hover { background: var(--header-hover); }
     tbody td {
       padding: 6px 10px;
-      border-right: 1px solid #E2E6EA;
-      border-bottom: 1px solid #E2E6EA;
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
       vertical-align: middle;
       white-space: nowrap;
     }
@@ -136,23 +192,23 @@
       min-width: 200px;
       max-width: 340px;
     }
-    tbody tr:nth-child(even) td { background: #FAFBFD; }
-    tbody tr:hover td { background: #EAF6EE; }
+    tbody tr:nth-child(even) td { background: var(--row-alt); }
+    tbody tr:hover td { background: var(--row-hover); }
     td.row-num, th.row-num {
-      background: #F0F3F6 !important;
-      color: #57606A;
+      background: var(--header-bg) !important;
+      color: var(--ink-2);
       text-align: right;
       width: 44px;
       min-width: 44px;
       font-variant-numeric: tabular-nums;
-      border-right: 1px solid #C6CDD5;
+      border-right: 1px solid var(--border-strong);
     }
     td.num {
       text-align: right;
       font-variant-numeric: tabular-nums;
     }
-    .p-null { color: #B42318; font-style: italic; }
-    .p-val { font-weight: 600; color: #107C41; }
+    .p-null { color: var(--null); font-style: italic; }
+    .p-val { font-weight: 600; color: var(--accent); }
     .tag {
       display: inline-block;
       padding: 1px 6px;
@@ -160,10 +216,10 @@
       font-size: 11px;
       font-weight: 600;
     }
-    .t-hpc { background: #DCFCE7; color: #166534; }
-    .t-dc { background: #FEF3C7; color: #92400E; }
-    .t-ac { background: #E0F2FE; color: #075985; }
-    .map-a { color: #0969DA; text-decoration: none; }
+    .t-hpc { background: var(--tag-hpc-bg); color: var(--tag-hpc-ink); }
+    .t-dc { background: var(--tag-dc-bg); color: var(--tag-dc-ink); }
+    .t-ac { background: var(--tag-ac-bg); color: var(--tag-ac-ink); }
+    .map-a { color: var(--link); text-decoration: none; }
     .map-a:hover { text-decoration: underline; }
     pre {
       margin: 0;
@@ -171,8 +227,8 @@
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 12px;
       line-height: 1.45;
-      background: #FFFFFF;
-      color: #1F2328;
+      background: var(--bg);
+      color: var(--ink);
     }
 
     /* Excel-style bottom sheet tabs */
@@ -181,30 +237,30 @@
       align-items: center;
       gap: 4px;
       padding: 6px 12px;
-      background: #F0F3F6;
-      border-top: 1px solid #C6CDD5;
+      background: var(--header-bg);
+      border-top: 1px solid var(--border-strong);
     }
     .sheet-tab {
       height: 28px;
       padding: 0 14px;
-      border: 1px solid #C6CDD5;
+      border: 1px solid var(--border-strong);
       border-radius: 4px;
-      background: #E7ECF0;
-      color: #24292F;
+      background: var(--tab-bg);
+      color: var(--ink-2);
       font-size: 12.5px;
       font-weight: 500;
       cursor: pointer;
     }
     .sheet-tab.active {
-      background: #FFFFFF;
-      color: #107C41;
-      border-color: #107C41;
+      background: var(--tab-active-bg);
+      color: var(--accent);
+      border-color: var(--accent);
       font-weight: 700;
     }
     .sheet-info {
       margin-left: auto;
       font-size: 12px;
-      color: #57606A;
+      color: var(--ink-2);
       font-variant-numeric: tabular-nums;
     }
     .hidden { display: none; }
@@ -235,6 +291,7 @@
 
     <button id="csvBtn" class="primary">Excel / CSV İndir</button>
     <button id="jsonBtn">Ham JSON</button>
+    <button id="themeBtn" title="Tema değiştir">Açık Tema</button>
   </div>
 
   <!-- Status / API Endpoint Bar -->
@@ -577,6 +634,19 @@
       S.showJson = !S.showJson;
       e.target.classList.toggle('active', S.showJson);
       render();
+    });
+
+    function applyTheme(mode) {
+      document.documentElement.setAttribute('data-theme', mode);
+      const btn = document.getElementById('themeBtn');
+      btn.textContent = mode === 'dark' ? 'Açık Tema' : 'Koyu Tema';
+      try { localStorage.setItem('volen_db_theme', mode); } catch {}
+    }
+    const savedTheme = (() => { try { return localStorage.getItem('volen_db_theme'); } catch { return null; } })();
+    applyTheme(savedTheme === 'light' ? 'light' : 'dark');
+    document.getElementById('themeBtn').addEventListener('click', () => {
+      const cur = document.documentElement.getAttribute('data-theme') || 'dark';
+      applyTheme(cur === 'dark' ? 'light' : 'dark');
     });
     document.querySelectorAll('.sheet-tab').forEach((btn) => {
       btn.addEventListener('click', () => {
