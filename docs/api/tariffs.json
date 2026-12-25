@@ -1,0 +1,1032 @@
+{
+  "generatedAtUtc": "2026-12-25T10:45:17Z",
+  "count": 171,
+  "tariffs": {
+    "Vzx Şarj": {
+      "ac": 8.0,
+      "dc": 12.0,
+      "dcMax": 12.0,
+      "source": "sarjfiyatlari"
+    },
+    "RHG Enertürk": {
+      "ac": 8.25,
+      "dc": 13.5,
+      "dcMax": 13.5,
+      "source": "sarjfiyatlari"
+    },
+    "Porty": {
+      "ac": 8.4,
+      "dc": 9.9,
+      "dcMax": 9.9,
+      "source": "sarjfiyatlari"
+    },
+    "Electrise": {
+      "ac": 8.5,
+      "dc": 11.0,
+      "dcMax": 11.0,
+      "source": "sarjfiyatlari"
+    },
+    "Astor": {
+      "ac": 8.99,
+      "dc": 10.9,
+      "dcMax": 10.9,
+      "source": "sarjfiyatlari"
+    },
+    "Petrol Ofisi": {
+      "ac": 8.99,
+      "dc": 11.99,
+      "dcMax": 11.99,
+      "source": "sarjfiyatlari"
+    },
+    "5 Şarj": {
+      "ac": 8.99,
+      "dc": 15.9,
+      "dcMax": 15.9,
+      "source": "sarjfiyatlari"
+    },
+    "360° Enerji": {
+      "ac": 9.49,
+      "dc": 12.49,
+      "dcMax": 12.49,
+      "source": "sarjfiyatlari"
+    },
+    "Zeplin": {
+      "ac": 9.5,
+      "dc": 12.0,
+      "dcMax": 12.0,
+      "source": "sarjfiyatlari"
+    },
+    "Voltgo": {
+      "ac": 9.5,
+      "dc": 12.4,
+      "dcMax": 12.4,
+      "source": "sarjfiyatlari"
+    },
+    "Miggo": {
+      "ac": 9.5,
+      "dc": 12.5,
+      "dcMax": 12.5,
+      "source": "sarjfiyatlari"
+    },
+    "EVC Charge": {
+      "ac": 9.79,
+      "dc": 13.79,
+      "dcMax": 13.79,
+      "source": "sarjfiyatlari"
+    },
+    "Epsis": {
+      "ac": 9.9,
+      "dc": 12.5,
+      "dcMax": 12.5,
+      "source": "sarjfiyatlari"
+    },
+    "Sepaş": {
+      "ac": 9.9,
+      "dc": 12.9,
+      "dcMax": 12.9,
+      "source": "sarjfiyatlari"
+    },
+    "Tedy": {
+      "ac": 9.9,
+      "dc": 9.9,
+      "dcMax": 12.9,
+      "source": "sarjfiyatlari"
+    },
+    "Toger": {
+      "ac": 9.9,
+      "dc": 13.39,
+      "dcMax": 13.39,
+      "source": "sarjfiyatlari"
+    },
+    "Magicline": {
+      "ac": 9.9,
+      "dc": 13.5,
+      "dcMax": 13.5,
+      "source": "sarjfiyatlari"
+    },
+    "TÜVTÜRK": {
+      "ac": 9.9,
+      "dc": 13.7,
+      "dcMax": 13.7,
+      "source": "sarjfiyatlari"
+    },
+    "Neva Şarj": {
+      "ac": 9.9,
+      "dc": 13.9,
+      "dcMax": 13.9,
+      "source": "sarjfiyatlari"
+    },
+    "OtoPriz": {
+      "ac": 7.92,
+      "dc": 9.73,
+      "dcMax": 13.9,
+      "source": "sarjfiyatlari"
+    },
+    "Beefull": {
+      "ac": 9.9,
+      "dc": 13.99,
+      "dcMax": 13.99,
+      "source": "sarjfiyatlari"
+    },
+    "Eşarj": {
+      "ac": 9.9,
+      "dc": 9.9,
+      "dcMax": 14.9,
+      "source": "sarjfiyatlari"
+    },
+    "EV Bee": {
+      "ac": 9.95,
+      "dc": 14.98,
+      "dcMax": 14.98,
+      "source": "sarjfiyatlari"
+    },
+    "Trugo": {
+      "ac": 9.95,
+      "dc": 12.0,
+      "dcMax": 14.98,
+      "source": "sarjfiyatlari"
+    },
+    "Işarj": {
+      "ac": 9.98,
+      "dc": 13.49,
+      "dcMax": 13.49,
+      "source": "sarjfiyatlari"
+    },
+    "Econ": {
+      "ac": 9.99,
+      "dc": 12.49,
+      "dcMax": 12.49,
+      "source": "sarjfiyatlari"
+    },
+    "G-charge": {
+      "ac": 9.99,
+      "dc": 12.99,
+      "dcMax": 12.99,
+      "source": "sarjfiyatlari"
+    },
+    "Hızzlan Charge": {
+      "ac": 9.99,
+      "dc": 12.99,
+      "dcMax": 12.99,
+      "source": "sarjfiyatlari"
+    },
+    "Plug&Drive": {
+      "ac": 9.99,
+      "dc": 12.99,
+      "dcMax": 12.99,
+      "source": "sarjfiyatlari"
+    },
+    "Şarj Mahal": {
+      "ac": 9.99,
+      "dc": 12.99,
+      "dcMax": 12.99,
+      "source": "sarjfiyatlari"
+    },
+    "CV Charging": {
+      "ac": 9.99,
+      "dc": 9.99,
+      "dcMax": 13.49,
+      "source": "sarjfiyatlari"
+    },
+    "Lumicle": {
+      "ac": 9.99,
+      "dc": 13.49,
+      "dcMax": 13.49,
+      "source": "sarjfiyatlari"
+    },
+    "Ovolt": {
+      "ac": 9.99,
+      "dc": 10.49,
+      "dcMax": 14.49,
+      "source": "sarjfiyatlari"
+    },
+    "Multiforce": {
+      "ac": 10.5,
+      "dc": 13.49,
+      "dcMax": 13.49,
+      "source": "sarjfiyatlari"
+    },
+    "Aksa": {
+      "ac": 9.9,
+      "dc": 11.99,
+      "dcMax": 13.99,
+      "source": "sarjfiyatlari"
+    },
+    "D-Charge": {
+      "ac": 10.9,
+      "dc": 14.9,
+      "dcMax": 14.9,
+      "source": "sarjfiyatlari"
+    },
+    "WAT Mobilite": {
+      "ac": 9.99,
+      "dc": 11.99,
+      "dcMax": 14.49,
+      "source": "sarjfiyatlari"
+    },
+    "Otojet": {
+      "ac": 10.99,
+      "dc": 15.49,
+      "dcMax": 15.49,
+      "source": "sarjfiyatlari"
+    },
+    "Tunçmatik": {
+      "ac": 10.99,
+      "dc": 15.49,
+      "dcMax": 15.49,
+      "source": "sarjfiyatlari"
+    },
+    "Obişarj": {
+      "ac": 10.99,
+      "dc": 15.95,
+      "dcMax": 15.95,
+      "source": "sarjfiyatlari"
+    },
+    "Rönesans Charger": {
+      "ac": 10.99,
+      "dc": 15.99,
+      "dcMax": 15.99,
+      "source": "sarjfiyatlari"
+    },
+    "ZES": {
+      "ac": 10.99,
+      "dc": 12.99,
+      "dcMax": 16.49,
+      "source": "sarjfiyatlari"
+    },
+    "Vale": {
+      "ac": 11.49,
+      "dc": 16.49,
+      "dcMax": 16.49,
+      "source": "sarjfiyatlari"
+    },
+    "K-Şarj": {
+      "ac": 11.65,
+      "dc": 11.65,
+      "dcMax": 11.65,
+      "source": "sarjfiyatlari"
+    },
+    "SolarŞarj": {
+      "ac": 12.99,
+      "dc": 16.49,
+      "dcMax": 16.49,
+      "source": "sarjfiyatlari"
+    },
+    "Shell Recharge": {
+      "ac": 10.99,
+      "dc": 10.99,
+      "dcMax": 16.99,
+      "source": "sarjfiyatlari"
+    },
+    "Fortis Şarj": {
+      "ac": 13.0,
+      "dc": 16.0,
+      "dcMax": 16.0,
+      "source": "sarjfiyatlari"
+    },
+    "Oncharge": {
+      "ac": 13.5,
+      "dc": 11.0,
+      "dcMax": 11.0,
+      "source": "sarjfiyatlari"
+    },
+    "EnYakıt": {
+      "ac": null,
+      "dc": 14.9,
+      "dcMax": 14.9,
+      "source": "sarjfiyatlari"
+    },
+    "Fastgo": {
+      "ac": 9.49,
+      "dc": 12.49,
+      "dcMax": 12.49,
+      "source": "sarjfiyatlari"
+    },
+    "Fixcharge": {
+      "ac": 9.98,
+      "dc": 14.98,
+      "dcMax": 14.98,
+      "source": "sarjfiyatlari"
+    },
+    "Swapp": {
+      "ac": 8.0,
+      "dc": 10.0,
+      "dcMax": 10.0,
+      "source": "sarjfiyatlari"
+    },
+    "Tesla SC": {
+      "ac": 8.9,
+      "dc": 11.7,
+      "dcMax": 11.7,
+      "source": "sarjfiyatlari"
+    },
+    "Voltrun": {
+      "ac": 9.9,
+      "dc": 12.9,
+      "dcMax": 12.9,
+      "source": "sarjfiyatlari"
+    },
+    "Sharz": {
+      "ac": 9.49,
+      "dc": 10.99,
+      "dcMax": 10.99,
+      "source": "enucuzsarj"
+    },
+    "Gıoev": {
+      "ac": 9.99,
+      "dc": null,
+      "dcMax": null,
+      "source": "epdk_daily"
+    },
+    "Efish": {
+      "ac": 10.49,
+      "dc": 13.49,
+      "dcMax": 13.49,
+      "source": "epdk_daily"
+    },
+    "PowerŞarj": {
+      "ac": 9.99,
+      "dc": 11.99,
+      "dcMax": 11.99,
+      "source": "epdk_daily"
+    },
+    "Multı Force": {
+      "ac": 10.5,
+      "dc": 13.49,
+      "dcMax": 13.49,
+      "source": "epdk_daily"
+    },
+    "Solargıze": {
+      "ac": 9.99,
+      "dc": 11.99,
+      "dcMax": 11.99,
+      "source": "epdk_daily"
+    },
+    "Elaris": {
+      "ac": 9.49,
+      "dc": 10,
+      "dcMax": 10,
+      "source": "epdk_daily"
+    },
+    "CheckPoint": {
+      "ac": 6.49,
+      "dc": 8.99,
+      "dcMax": 8.99,
+      "source": "epdk_daily"
+    },
+    "Volti": {
+      "ac": 9.99,
+      "dc": 12.99,
+      "dcMax": 12.99,
+      "source": "epdk_daily"
+    },
+    "Myzco": {
+      "ac": 9.9,
+      "dc": 11.9,
+      "dcMax": 11.9,
+      "source": "epdk_daily"
+    },
+    "Royal": {
+      "ac": 9.9,
+      "dc": 12.5,
+      "dcMax": 12.5,
+      "source": "epdk_daily"
+    },
+    "Bölgem": {
+      "ac": 9.59,
+      "dc": 12.39,
+      "dcMax": 12.39,
+      "source": "epdk_daily"
+    },
+    "Tamşarj": {
+      "ac": 10.49,
+      "dc": 13.99,
+      "dcMax": 13.99,
+      "source": "epdk_daily"
+    },
+    "Şarjstart": {
+      "ac": 9.5,
+      "dc": 12.75,
+      "dcMax": 12.75,
+      "source": "epdk_daily"
+    },
+    "Mehmetçik": {
+      "ac": 8.99,
+      "dc": 10.49,
+      "dcMax": 10.49,
+      "source": "epdk_daily"
+    },
+    "QC Quıkşarj": {
+      "ac": 9.99,
+      "dc": 12.99,
+      "dcMax": 12.99,
+      "source": "epdk_daily"
+    },
+    "Ar Armaksis": {
+      "ac": 8.25,
+      "dc": 9.99,
+      "dcMax": 9.99,
+      "source": "epdk_daily"
+    },
+    "Şarjen": {
+      "ac": 8.95,
+      "dc": 10.95,
+      "dcMax": 10.95,
+      "source": "epdk_daily"
+    },
+    "Mıthra POD": {
+      "ac": 10.99,
+      "dc": 15.59,
+      "dcMax": 15.59,
+      "source": "epdk_daily"
+    },
+    "Monokon Elektrik": {
+      "ac": 8.5,
+      "dc": 10.5,
+      "dcMax": 10.5,
+      "source": "epdk_daily"
+    },
+    "E4 Şarj": {
+      "ac": 9.49,
+      "dc": 11.99,
+      "dcMax": 11.99,
+      "source": "epdk_daily"
+    },
+    "Tüvturk": {
+      "ac": 9.9,
+      "dc": null,
+      "dcMax": null,
+      "source": "epdk_daily"
+    },
+    "Dgdoğuşgıda": {
+      "ac": 9.49,
+      "dc": null,
+      "dcMax": null,
+      "source": "epdk_daily"
+    },
+    "GSM Charge": {
+      "ac": 9.99,
+      "dc": 11.99,
+      "dcMax": 11.99,
+      "source": "epdk_daily"
+    },
+    "Vizyoneks": {
+      "ac": 8,
+      "dc": null,
+      "dcMax": null,
+      "source": "epdk_daily"
+    },
+    "Q Charge": {
+      "ac": 9.95,
+      "dc": 14.98,
+      "dcMax": 14.98,
+      "source": "epdk_daily"
+    },
+    "ŞarjOn": {
+      "ac": 9.99,
+      "dc": 11.99,
+      "dcMax": 11.99,
+      "source": "epdk_daily"
+    },
+    "CTG Elektrik": {
+      "ac": 9.49,
+      "dc": 12.49,
+      "dcMax": 12.49,
+      "source": "epdk_daily"
+    },
+    "Türkşarj": {
+      "ac": 8.4,
+      "dc": 10.4,
+      "dcMax": 10.4,
+      "source": "epdk_daily"
+    },
+    "GEL DOL": {
+      "ac": 9.99,
+      "dc": 11.99,
+      "dcMax": 11.99,
+      "source": "epdk_daily"
+    },
+    "Köfteci Yusuf": {
+      "ac": 9.95,
+      "dc": null,
+      "dcMax": null,
+      "source": "epdk_daily"
+    },
+    "Aostechnology": {
+      "ac": 9.8,
+      "dc": 12.99,
+      "dcMax": 12.99,
+      "source": "epdk_daily"
+    },
+    "Evroad": {
+      "ac": 8.9,
+      "dc": 12.9,
+      "dcMax": 12.9,
+      "source": "epdk_daily"
+    },
+    "Chargıng Vehıcles": {
+      "ac": 9.99,
+      "dc": 13.49,
+      "dcMax": 13.49,
+      "source": "epdk_daily"
+    },
+    "Ekos": {
+      "ac": 8.99,
+      "dc": 12.5,
+      "dcMax": 12.5,
+      "source": "epdk_daily"
+    },
+    "EKA Enerji": {
+      "ac": 8.49,
+      "dc": null,
+      "dcMax": null,
+      "source": "epdk_daily"
+    },
+    "Tora Şarj": {
+      "ac": 9.99,
+      "dc": 13.49,
+      "dcMax": 13.49,
+      "source": "epdk_daily"
+    },
+    "Orbit Enerji": {
+      "ac": 8.6,
+      "dc": 13.69,
+      "dcMax": 13.69,
+      "source": "epdk_daily"
+    },
+    "Mypower": {
+      "ac": 11.5,
+      "dc": 13.6,
+      "dcMax": 13.6,
+      "source": "epdk_daily"
+    },
+    "ŞS Şarjstop": {
+      "ac": 10.49,
+      "dc": 14.99,
+      "dcMax": 14.99,
+      "source": "epdk_daily"
+    },
+    "Evbee": {
+      "ac": 9.95,
+      "dc": 14.98,
+      "dcMax": 14.98,
+      "source": "epdk_daily"
+    },
+    "Autoll": {
+      "ac": 9.4,
+      "dc": 14,
+      "dcMax": 14,
+      "source": "epdk_daily"
+    },
+    "Green Scıence": {
+      "ac": 7.7,
+      "dc": 9.9,
+      "dcMax": 9.9,
+      "source": "epdk_daily"
+    },
+    "Önizşarj": {
+      "ac": 9.28,
+      "dc": 10.48,
+      "dcMax": 10.48,
+      "source": "epdk_daily"
+    },
+    "U-şarj": {
+      "ac": 8.29,
+      "dc": null,
+      "dcMax": null,
+      "source": "epdk_daily"
+    },
+    "Vilampo": {
+      "ac": 10.39,
+      "dc": 12.29,
+      "dcMax": 12.29,
+      "source": "epdk_daily"
+    },
+    "Ecobox": {
+      "ac": 9.6,
+      "dc": 11.9,
+      "dcMax": 11.9,
+      "source": "epdk_daily"
+    },
+    "Mycharge": {
+      "ac": 10.65,
+      "dc": 15,
+      "dcMax": 15,
+      "source": "epdk_daily"
+    },
+    "Epsıs": {
+      "ac": 9.9,
+      "dc": 10.5,
+      "dcMax": 10.5,
+      "source": "epdk_daily"
+    },
+    "KES": {
+      "ac": 11,
+      "dc": 13,
+      "dcMax": 13,
+      "source": "epdk_daily"
+    },
+    "I-şarj": {
+      "ac": 9.98,
+      "dc": 11.5,
+      "dcMax": 11.5,
+      "source": "epdk_daily"
+    },
+    "Çelikler Enerji": {
+      "ac": 8.99,
+      "dc": 11.6,
+      "dcMax": 11.6,
+      "source": "epdk_daily"
+    },
+    "Solinved": {
+      "ac": 9.99,
+      "dc": 13.99,
+      "dcMax": 13.99,
+      "source": "epdk_daily"
+    },
+    "Şarjtak": {
+      "ac": 9.99,
+      "dc": 13.99,
+      "dcMax": 13.99,
+      "source": "epdk_daily"
+    },
+    "Magıc Lıne": {
+      "ac": 8.2,
+      "dc": 9.9,
+      "dcMax": 9.9,
+      "source": "epdk_daily"
+    },
+    "Fast-go": {
+      "ac": 9.49,
+      "dc": 12.49,
+      "dcMax": 12.49,
+      "source": "epdk_daily"
+    },
+    "Getacharge": {
+      "ac": 9.9,
+      "dc": 13.9,
+      "dcMax": 13.9,
+      "source": "epdk_daily"
+    },
+    "Pluginn": {
+      "ac": 8.5,
+      "dc": 9.2,
+      "dcMax": 9.2,
+      "source": "epdk_daily"
+    },
+    "Spectrum Girişimcilik": {
+      "ac": 6.5,
+      "dc": 9,
+      "dcMax": 9,
+      "source": "epdk_daily"
+    },
+    "B-force": {
+      "ac": 10.9,
+      "dc": 13.9,
+      "dcMax": 13.9,
+      "source": "epdk_daily"
+    },
+    "Acropol": {
+      "ac": 11.21,
+      "dc": 13.88,
+      "dcMax": 13.88,
+      "source": "epdk_daily"
+    },
+    "Greendrive": {
+      "ac": 6,
+      "dc": 9,
+      "dcMax": 9,
+      "source": "epdk_daily"
+    },
+    "Powerpay By": {
+      "ac": 11.29,
+      "dc": 14.49,
+      "dcMax": 14.49,
+      "source": "epdk_daily"
+    },
+    "Aktif Şarj": {
+      "ac": 9.15,
+      "dc": 11.2,
+      "dcMax": 11.2,
+      "source": "epdk_daily"
+    },
+    "Varr TM": {
+      "ac": 9.9,
+      "dc": 13.9,
+      "dcMax": 13.9,
+      "source": "epdk_daily"
+    },
+    "Cavalier": {
+      "ac": 8.99,
+      "dc": 10.99,
+      "dcMax": 10.99,
+      "source": "epdk_daily"
+    },
+    "Tripy": {
+      "ac": 7.8,
+      "dc": 11,
+      "dcMax": 11,
+      "source": "epdk_daily"
+    },
+    "Aarcona": {
+      "ac": 9.9,
+      "dc": 12.95,
+      "dcMax": 12.95,
+      "source": "epdk_daily"
+    },
+    "Pleco Advertise.charge.": {
+      "ac": 9.99,
+      "dc": 14.49,
+      "dcMax": 14.49,
+      "source": "epdk_daily"
+    },
+    "Ekoşarj En": {
+      "ac": 7.9,
+      "dc": 9.9,
+      "dcMax": 9.9,
+      "source": "epdk_daily"
+    },
+    "TR Charge": {
+      "ac": 9.9,
+      "dc": 12.5,
+      "dcMax": 12.5,
+      "source": "epdk_daily"
+    },
+    "Mercury": {
+      "ac": 9.99,
+      "dc": 12.99,
+      "dcMax": 12.99,
+      "source": "epdk_daily"
+    },
+    "Mınus Energy": {
+      "ac": 9.2,
+      "dc": 9.9,
+      "dcMax": 9.9,
+      "source": "epdk_daily"
+    },
+    "Fzyenergy": {
+      "ac": 9.9,
+      "dc": 12.3,
+      "dcMax": 12.3,
+      "source": "epdk_daily"
+    },
+    "Green Şarj": {
+      "ac": 8.49,
+      "dc": 11.49,
+      "dcMax": 11.49,
+      "source": "epdk_daily"
+    },
+    "E-mod Mobil": {
+      "ac": 11.11,
+      "dc": null,
+      "dcMax": null,
+      "source": "epdk_daily"
+    },
+    "3a": {
+      "ac": 7.95,
+      "dc": 10.95,
+      "dcMax": 10.95,
+      "source": "epdk_daily"
+    },
+    "Meıs Charge": {
+      "ac": 9.5,
+      "dc": null,
+      "dcMax": null,
+      "source": "epdk_daily"
+    },
+    "Voltup": {
+      "ac": 7.8,
+      "dc": 9.8,
+      "dcMax": 9.8,
+      "source": "epdk_daily"
+    },
+    "Pirim Gıda": {
+      "ac": 8.49,
+      "dc": null,
+      "dcMax": null,
+      "source": "epdk_daily"
+    },
+    "Biogreen": {
+      "ac": 9.5,
+      "dc": 12.9,
+      "dcMax": 12.9,
+      "source": "epdk_daily"
+    },
+    "Akmcharge": {
+      "ac": 9.49,
+      "dc": 12.99,
+      "dcMax": 12.99,
+      "source": "epdk_daily"
+    },
+    "Telligrup": {
+      "ac": 6.5,
+      "dc": 9,
+      "dcMax": 9,
+      "source": "epdk_daily"
+    },
+    "Energy Chargıng": {
+      "ac": 9.99,
+      "dc": null,
+      "dcMax": null,
+      "source": "epdk_daily"
+    },
+    "Karbon Nötr": {
+      "ac": 8.99,
+      "dc": 12.39,
+      "dcMax": 12.39,
+      "source": "epdk_daily"
+    },
+    "Odeon Şarj": {
+      "ac": 9.89,
+      "dc": null,
+      "dcMax": null,
+      "source": "epdk_daily"
+    },
+    "Rst Chargepoint": {
+      "ac": 5.9,
+      "dc": null,
+      "dcMax": null,
+      "source": "epdk_daily"
+    },
+    "Carbonage": {
+      "ac": 9.49,
+      "dc": 12.49,
+      "dcMax": 12.49,
+      "source": "epdk_daily"
+    },
+    "Windmark": {
+      "ac": 8.9,
+      "dc": 9.5,
+      "dcMax": 9.5,
+      "source": "epdk_daily"
+    },
+    "Şarjplus": {
+      "ac": 9.9,
+      "dc": 12.9,
+      "dcMax": 12.9,
+      "source": "epdk_daily"
+    },
+    "Gezcar": {
+      "ac": 9.99,
+      "dc": 11.5,
+      "dcMax": 11.5,
+      "source": "epdk_daily"
+    },
+    "Bladeco": {
+      "ac": 8.98,
+      "dc": 11.98,
+      "dcMax": 11.98,
+      "source": "epdk_daily"
+    },
+    "Asplus": {
+      "ac": 9.49,
+      "dc": 12.49,
+      "dcMax": 12.49,
+      "source": "epdk_daily"
+    },
+    "Gerilim Enerji": {
+      "ac": 8.9,
+      "dc": 10.9,
+      "dcMax": 10.9,
+      "source": "epdk_daily"
+    },
+    "Sunlight": {
+      "ac": 10.5,
+      "dc": 13.8,
+      "dcMax": 13.8,
+      "source": "epdk_daily"
+    },
+    "Fortıs Enerji": {
+      "ac": 8.99,
+      "dc": null,
+      "dcMax": null,
+      "source": "epdk_daily"
+    },
+    "Onlıfe": {
+      "ac": 9.49,
+      "dc": 12.99,
+      "dcMax": 12.99,
+      "source": "epdk_daily"
+    },
+    "Arsima": {
+      "ac": 13.99,
+      "dc": 14.99,
+      "dcMax": 14.99,
+      "source": "epdk_daily"
+    },
+    "B-charge": {
+      "ac": 9.5,
+      "dc": 11.9,
+      "dcMax": 11.9,
+      "source": "epdk_daily"
+    },
+    "CNS Solar": {
+      "ac": 9.15,
+      "dc": 11.65,
+      "dcMax": 11.65,
+      "source": "epdk_daily"
+    },
+    "Evsolt": {
+      "ac": 8.99,
+      "dc": null,
+      "dcMax": null,
+      "source": "epdk_daily"
+    },
+    "Mks-şarj": {
+      "ac": 9.49,
+      "dc": 13.99,
+      "dcMax": 13.99,
+      "source": "epdk_daily"
+    },
+    "Adze": {
+      "ac": 9.4,
+      "dc": 12.4,
+      "dcMax": 12.4,
+      "source": "epdk_daily"
+    },
+    "Pilstop": {
+      "ac": 9.95,
+      "dc": null,
+      "dcMax": null,
+      "source": "epdk_daily"
+    },
+    "Qopuz Energy": {
+      "ac": 9.76,
+      "dc": 11.9,
+      "dcMax": 11.9,
+      "source": "epdk_daily"
+    },
+    "Ecojet": {
+      "ac": 9.99,
+      "dc": null,
+      "dcMax": null,
+      "source": "epdk_daily"
+    },
+    "Şarjlan": {
+      "ac": 9.49,
+      "dc": 13.49,
+      "dcMax": 13.49,
+      "source": "epdk_daily"
+    },
+    "Avrupa Şarj": {
+      "ac": 8.99,
+      "dc": 10.99,
+      "dcMax": 10.99,
+      "source": "epdk_daily"
+    },
+    "Energy Enerjik": {
+      "ac": 8.5,
+      "dc": null,
+      "dcMax": null,
+      "source": "epdk_daily"
+    },
+    "Krnenerji Şarj": {
+      "ac": 9.98,
+      "dc": 12.98,
+      "dcMax": 12.98,
+      "source": "epdk_daily"
+    },
+    "Şarjpark Park": {
+      "ac": 8.45,
+      "dc": 12.45,
+      "dcMax": 12.45,
+      "source": "epdk_daily"
+    },
+    "Şarjed Park": {
+      "ac": 7.4,
+      "dc": 9.6,
+      "dcMax": 9.6,
+      "source": "epdk_daily"
+    },
+    "Incharge Electrıc": {
+      "ac": 10.9,
+      "dc": 13,
+      "dcMax": 13,
+      "source": "epdk_daily"
+    },
+    "Fastin Energy": {
+      "ac": 9.49,
+      "dc": null,
+      "dcMax": null,
+      "source": "epdk_daily"
+    },
+    "Acrobat": {
+      "ac": 9,
+      "dc": 11,
+      "dcMax": 11,
+      "source": "epdk_daily"
+    },
+    "Promaster": {
+      "ac": 7,
+      "dc": 9,
+      "dcMax": 9,
+      "source": "epdk_daily"
+    },
+    "Turuncu Mühendislik": {
+      "ac": 9,
+      "dc": 12,
+      "dcMax": 12,
+      "source": "epdk_daily"
+    }
+  }
+}

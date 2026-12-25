@@ -1,0 +1,437 @@
+{
+  "name": "Volen Turkey EV Charging Dataset",
+  "generatedAtUtc": "2026-12-25T10:45:17Z",
+  "epdkUpdatedAt": "2026-12-24",
+  "elapsedSeconds": 7.56,
+  "totals": {
+    "provinces": 81,
+    "stations": 12510,
+    "pricedStations": 12269,
+    "pricedPercent": 98.07
+  },
+  "sources": {
+    "esarjradar_epdk": {
+      "stations": 12510,
+      "updated": "2026-12-24"
+    },
+    "osm_overpass": {
+      "fetched": 0,
+      "matched": 0,
+      "added": 0,
+      "mirror": null
+    },
+    "sarjfiyatlari": {
+      "tariffs": 54
+    },
+    "enucuzsarj": {
+      "tariffs": 8
+    }
+  },
+  "provinces": [
+    {
+      "slug": "adana",
+      "city": "Adana",
+      "count": 203
+    },
+    {
+      "slug": "adiyaman",
+      "city": "Adıyaman",
+      "count": 29
+    },
+    {
+      "slug": "afyonkarahisar",
+      "city": "Afyonkarahisar",
+      "count": 165
+    },
+    {
+      "slug": "agri",
+      "city": "Ağrı",
+      "count": 14
+    },
+    {
+      "slug": "aksaray",
+      "city": "Aksaray",
+      "count": 60
+    },
+    {
+      "slug": "amasya",
+      "city": "Amasya",
+      "count": 52
+    },
+    {
+      "slug": "ankara",
+      "city": "Ankara",
+      "count": 1176
+    },
+    {
+      "slug": "antalya",
+      "city": "Antalya",
+      "count": 795
+    },
+    {
+      "slug": "ardahan",
+      "city": "Ardahan",
+      "count": 8
+    },
+    {
+      "slug": "artvin",
+      "city": "Artvin",
+      "count": 25
+    },
+    {
+      "slug": "aydin",
+      "city": "Aydın",
+      "count": 213
+    },
+    {
+      "slug": "balikesir",
+      "city": "Balıkesir",
+      "count": 313
+    },
+    {
+      "slug": "bartin",
+      "city": "Bartın",
+      "count": 21
+    },
+    {
+      "slug": "batman",
+      "city": "Batman",
+      "count": 58
+    },
+    {
+      "slug": "bayburt",
+      "city": "Bayburt",
+      "count": 12
+    },
+    {
+      "slug": "bilecik",
+      "city": "Bilecik",
+      "count": 37
+    },
+    {
+      "slug": "bingol",
+      "city": "Bingöl",
+      "count": 19
+    },
+    {
+      "slug": "bitlis",
+      "city": "Bitlis",
+      "count": 22
+    },
+    {
+      "slug": "bolu",
+      "city": "Bolu",
+      "count": 105
+    },
+    {
+      "slug": "burdur",
+      "city": "Burdur",
+      "count": 44
+    },
+    {
+      "slug": "bursa",
+      "city": "Bursa",
+      "count": 573
+    },
+    {
+      "slug": "canakkale",
+      "city": "Çanakkale",
+      "count": 161
+    },
+    {
+      "slug": "cankiri",
+      "city": "Çankırı",
+      "count": 39
+    },
+    {
+      "slug": "corum",
+      "city": "Çorum",
+      "count": 71
+    },
+    {
+      "slug": "denizli",
+      "city": "Denizli",
+      "count": 226
+    },
+    {
+      "slug": "diyarbakir",
+      "city": "Diyarbakır",
+      "count": 161
+    },
+    {
+      "slug": "duzce",
+      "city": "Düzce",
+      "count": 93
+    },
+    {
+      "slug": "edirne",
+      "city": "Edirne",
+      "count": 85
+    },
+    {
+      "slug": "elazig",
+      "city": "Elazığ",
+      "count": 67
+    },
+    {
+      "slug": "erzincan",
+      "city": "Erzincan",
+      "count": 22
+    },
+    {
+      "slug": "erzurum",
+      "city": "Erzurum",
+      "count": 73
+    },
+    {
+      "slug": "eskisehir",
+      "city": "Eskişehir",
+      "count": 138
+    },
+    {
+      "slug": "gaziantep",
+      "city": "Gaziantep",
+      "count": 119
+    },
+    {
+      "slug": "giresun",
+      "city": "Giresun",
+      "count": 58
+    },
+    {
+      "slug": "gumushane",
+      "city": "Gümüşhane",
+      "count": 20
+    },
+    {
+      "slug": "hakkari",
+      "city": "Hakkari",
+      "count": 13
+    },
+    {
+      "slug": "hatay",
+      "city": "Hatay",
+      "count": 73
+    },
+    {
+      "slug": "igdir",
+      "city": "Iğdır",
+      "count": 9
+    },
+    {
+      "slug": "isparta",
+      "city": "Isparta",
+      "count": 77
+    },
+    {
+      "slug": "istanbul",
+      "city": "İstanbul",
+      "count": 2429
+    },
+    {
+      "slug": "izmir",
+      "city": "İzmir",
+      "count": 568
+    },
+    {
+      "slug": "kahramanmaras",
+      "city": "Kahramanmaraş",
+      "count": 94
+    },
+    {
+      "slug": "karabuk",
+      "city": "Karabük",
+      "count": 41
+    },
+    {
+      "slug": "karaman",
+      "city": "Karaman",
+      "count": 30
+    },
+    {
+      "slug": "kars",
+      "city": "Kars",
+      "count": 14
+    },
+    {
+      "slug": "kastamonu",
+      "city": "Kastamonu",
+      "count": 61
+    },
+    {
+      "slug": "kayseri",
+      "city": "Kayseri",
+      "count": 352
+    },
+    {
+      "slug": "kilis",
+      "city": "Kilis",
+      "count": 7
+    },
+    {
+      "slug": "kirikkale",
+      "city": "Kırıkkale",
+      "count": 40
+    },
+    {
+      "slug": "kirklareli",
+      "city": "Kırklareli",
+      "count": 53
+    },
+    {
+      "slug": "kirsehir",
+      "city": "Kırşehir",
+      "count": 25
+    },
+    {
+      "slug": "kocaeli",
+      "city": "Kocaeli",
+      "count": 318
+    },
+    {
+      "slug": "konya",
+      "city": "Konya",
+      "count": 279
+    },
+    {
+      "slug": "kutahya",
+      "city": "Kütahya",
+      "count": 78
+    },
+    {
+      "slug": "malatya",
+      "city": "Malatya",
+      "count": 141
+    },
+    {
+      "slug": "manisa",
+      "city": "Manisa",
+      "count": 186
+    },
+    {
+      "slug": "mardin",
+      "city": "Mardin",
+      "count": 62
+    },
+    {
+      "slug": "mersin",
+      "city": "Mersin",
+      "count": 220
+    },
+    {
+      "slug": "mugla",
+      "city": "Muğla",
+      "count": 422
+    },
+    {
+      "slug": "mus",
+      "city": "Muş",
+      "count": 22
+    },
+    {
+      "slug": "nevsehir",
+      "city": "Nevşehir",
+      "count": 133
+    },
+    {
+      "slug": "nigde",
+      "city": "Niğde",
+      "count": 39
+    },
+    {
+      "slug": "ordu",
+      "city": "Ordu",
+      "count": 82
+    },
+    {
+      "slug": "osmaniye",
+      "city": "Osmaniye",
+      "count": 32
+    },
+    {
+      "slug": "rize",
+      "city": "Rize",
+      "count": 59
+    },
+    {
+      "slug": "sakarya",
+      "city": "Sakarya",
+      "count": 221
+    },
+    {
+      "slug": "samsun",
+      "city": "Samsun",
+      "count": 170
+    },
+    {
+      "slug": "sanliurfa",
+      "city": "Şanlıurfa",
+      "count": 77
+    },
+    {
+      "slug": "siirt",
+      "city": "Siirt",
+      "count": 12
+    },
+    {
+      "slug": "sinop",
+      "city": "Sinop",
+      "count": 25
+    },
+    {
+      "slug": "sirnak",
+      "city": "Şırnak",
+      "count": 19
+    },
+    {
+      "slug": "sivas",
+      "city": "Sivas",
+      "count": 90
+    },
+    {
+      "slug": "tekirdag",
+      "city": "Tekirdağ",
+      "count": 166
+    },
+    {
+      "slug": "tokat",
+      "city": "Tokat",
+      "count": 59
+    },
+    {
+      "slug": "trabzon",
+      "city": "Trabzon",
+      "count": 157
+    },
+    {
+      "slug": "tunceli",
+      "city": "Tunceli",
+      "count": 10
+    },
+    {
+      "slug": "usak",
+      "city": "Uşak",
+      "count": 38
+    },
+    {
+      "slug": "van",
+      "city": "Van",
+      "count": 56
+    },
+    {
+      "slug": "yalova",
+      "city": "Yalova",
+      "count": 72
+    },
+    {
+      "slug": "yozgat",
+      "city": "Yozgat",
+      "count": 47
+    },
+    {
+      "slug": "zonguldak",
+      "city": "Zonguldak",
+      "count": 55
+    }
+  ]
+}

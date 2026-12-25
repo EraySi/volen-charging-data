@@ -1,0 +1,37 @@
+name: Daily Turkey EV Charging Sync
+
+on:
+  schedule:
+    # Every day at 03:00 UTC (06:00 Europe/Istanbul)
+    - cron: '0 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout data repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run multi-source EV charging sync
+        run: python3 scripts/sync_tr_chargers.py
+
+      - name: Commit & push updated JSON files
+        run: |
+          git config user.name "volen-sync-bot"
+          git config user.email "volen-sync-bot@users.noreply.github.com"
+          git add docs/api/
+          if git diff --staged --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "chore(data): daily TR EV charging sync $(date -u +'%Y-%m-%d')"
+            git push
+          fi
