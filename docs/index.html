@@ -3,21 +3,312 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Volen EV Charging Data CDN</title>
+  <title>volen-charging-data · API Inspector</title>
   <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; background: #07080A; color: #F3F5F8; max-width: 680px; margin: 48px auto; padding: 0 20px; line-height: 1.6; }
-    code, a { color: #22C58B; }
-    .card { background: #131518; border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; padding: 18px 20px; margin-top: 16px; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 18px 20px 40px;
+      background: #0B0D10;
+      color: #D8DEE9;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+    a { color: #5EEAD4; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #232832;
+      margin-bottom: 12px;
+    }
+    .title { font-weight: 700; color: #F3F5F8; font-size: 14px; }
+    .meta { color: #8B95A5; font-size: 12px; }
+    .bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    select, input, button {
+      background: #14181F;
+      color: #E5E9F0;
+      border: 1px solid #2A303C;
+      border-radius: 4px;
+      padding: 6px 9px;
+      font: inherit;
+      font-size: 12px;
+    }
+    select:focus, input:focus { outline: none; border-color: #5EEAD4; }
+    input[type="search"] { min-width: 220px; flex: 1 1 220px; }
+    button { cursor: pointer; }
+    button.active { background: #E5E9F0; color: #0B0D10; border-color: #E5E9F0; font-weight: 700; }
+    .endpoint {
+      background: #10141A;
+      border: 1px solid #232832;
+      border-radius: 4px;
+      padding: 7px 10px;
+      margin-bottom: 12px;
+      color: #9AA5B4;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .method { color: #34D399; font-weight: 700; margin-right: 6px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      border: 1px solid #232832;
+    }
+    th, td {
+      text-align: left;
+      padding: 6px 9px;
+      border-bottom: 1px solid #1C212A;
+      vertical-align: top;
+    }
+    th {
+      background: #12161D;
+      color: #8B95A5;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    tr:hover td { background: #121720; }
+    .muted { color: #6E7785; }
+    .ok { color: #34D399; }
+    .null { color: #F87171; }
+    pre {
+      margin: 0;
+      background: #10141A;
+      border: 1px solid #232832;
+      border-radius: 4px;
+      padding: 12px;
+      overflow-x: auto;
+      max-height: 75vh;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+    .hidden { display: none; }
   </style>
 </head>
 <body>
-  <h1>Volen EV Charging Data CDN</h1>
-  <p>Türkiye elektrikli araç şarj istasyonları ve güncel kWh fiyatları günlük olarak GitHub Actions ile tekilleştirilip bu uç noktalardan sunulur.</p>
-  <div class="card">
-    <div>Özet: <a href="./api/index.json"><code>./api/index.json</code></a></div>
-    <div>Tarifeler: <a href="./api/tariffs.json"><code>./api/tariffs.json</code></a></div>
-    <div>İl Örneği (Kocaeli): <a href="./api/il/kocaeli.json"><code>./api/il/kocaeli.json</code></a></div>
-    <div>İl Örneği (İstanbul): <a href="./api/il/istanbul.json"><code>./api/il/istanbul.json</code></a></div>
+  <div class="top">
+    <div>
+      <span class="title">volen-charging-data/api</span>
+      <span class="meta" id="metaLine"> · loading...</span>
+    </div>
+    <div class="meta">
+      <a href="./api/index.json" target="_blank">/api/index.json</a> ·
+      <a href="./api/tariffs.json" target="_blank">/api/tariffs.json</a> ·
+      <a id="rawCityLink" href="./api/il/kocaeli.json" target="_blank">/api/il/kocaeli.json</a>
+    </div>
   </div>
+
+  <div class="bar">
+    <button class="active" data-mode="stations">GET /api/il/{slug}.json</button>
+    <button data-mode="tariffs">GET /api/tariffs.json</button>
+    <button data-mode="index">GET /api/index.json</button>
+    <span style="flex:1"></span>
+    <button id="viewToggle">View: TABLE</button>
+  </div>
+
+  <div class="bar" id="stationFilters">
+    <select id="citySelect"></select>
+    <select id="brandSelect"></select>
+    <select id="powerSelect">
+      <option value="ALL">power=ALL</option>
+      <option value="AC">power=AC</option>
+      <option value="DC">power=DC</option>
+      <option value="HPC">power=HPC(120+)</option>
+      <option value="NOPRICE">price=null</option>
+    </select>
+    <input id="qInput" type="search" placeholder="filter: name, district, address, epdkNo..." />
+  </div>
+
+  <div class="bar hidden" id="tariffFilters">
+    <input id="tqInput" type="search" placeholder="filter operator..." />
+  </div>
+
+  <div class="endpoint">
+    <div><span class="method">GET</span><span id="endpointUrl">./api/il/kocaeli.json</span></div>
+    <div id="resultSummary">—</div>
+  </div>
+
+  <div id="tableContainer"></div>
+  <pre id="jsonContainer" class="hidden"></pre>
+
+  <script>
+    const S = {
+      mode: 'stations', // stations | tariffs | index
+      view: 'table',    // table | json
+      index: null,
+      tariffs: null,
+      city: 'kocaeli',
+      cityDoc: null,
+      brand: 'ALL',
+      power: 'ALL',
+      q: '',
+      tq: '',
+    };
+    const cache = new Map();
+
+    const esc = (v) => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const trLow = (v) => String(v ?? '').replace(/İ/g, 'i').replace(/I/g, 'ı').toLowerCase();
+    const fmtP = (v, m) => v == null ? '<span class="null">null</span>' : (m && m > v ? `${v}-${m}` : `${v}`);
+
+    async function init() {
+      const [ir, tr] = await Promise.all([fetch('./api/index.json'), fetch('./api/tariffs.json')]);
+      S.index = await ir.json();
+      S.tariffs = await tr.json();
+
+      const t = S.index.totals || {};
+      const src = S.index.sources || {};
+      document.getElementById('metaLine').textContent =
+        ` · synced=${S.index.generatedAtUtc} · stations=${t.stations} · priced=${t.pricedPercent}% · osm=+${src.osm_overpass?.added ?? 0}`;
+
+      const provs = [...(S.index.provinces || [])].sort((a, b) => a.city.localeCompare(b.city, 'tr'));
+      const csel = document.getElementById('citySelect');
+      csel.innerHTML = provs.map((p) => `<option value="${esc(p.slug)}">${esc(p.slug)} (${p.count})</option>`).join('');
+      if (provs.some((p) => p.slug === S.city)) csel.value = S.city;
+
+      await loadCity(csel.value);
+    }
+
+    async function loadCity(slug) {
+      S.city = slug;
+      S.brand = 'ALL';
+      const link = document.getElementById('rawCityLink');
+      link.href = `./api/il/${slug}.json`;
+      link.textContent = `/api/il/${slug}.json`;
+
+      if (!cache.has(slug)) {
+        const res = await fetch(`./api/il/${slug}.json`);
+        cache.set(slug, await res.json());
+      }
+      S.cityDoc = cache.get(slug);
+
+      const counts = new Map();
+      for (const st of S.cityDoc.stations || []) {
+        counts.set(st.operator, (counts.get(st.operator) || 0) + 1);
+      }
+      const bsel = document.getElementById('brandSelect');
+      bsel.innerHTML = `<option value="ALL">operator=ALL (${counts.size})</option>` +
+        [...counts.entries()]
+          .sort((a, b) => b[1] - a[1])
+          .map(([op, n]) => `<option value="${esc(op)}">${esc(op)} (${n})</option>`)
+          .join('');
+      render();
+    }
+
+    function getFilteredStations() {
+      const q = trLow(S.q.trim());
+      return (S.cityDoc?.stations || []).filter((s) => {
+        if (S.brand !== 'ALL' && s.operator !== S.brand) return false;
+        if (S.power === 'AC' && !s.hasAc) return false;
+        if (S.power === 'DC' && !s.hasDc) return false;
+        if (S.power === 'HPC' && !(s.hasDc && s.maxKw >= 120)) return false;
+        if (S.power === 'NOPRICE' && (s.acPrice != null || s.dcPrice != null)) return false;
+        if (q) {
+          const hay = trLow(`${s.name} ${s.operator} ${s.district} ${s.address} ${s.epdkNo || ''}`);
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function render() {
+      const tbl = document.getElementById('tableContainer');
+      const pre = document.getElementById('jsonContainer');
+      document.getElementById('stationFilters').classList.toggle('hidden', S.mode !== 'stations');
+      document.getElementById('tariffFilters').classList.toggle('hidden', S.mode !== 'tariffs');
+
+      if (S.mode === 'index') {
+        document.getElementById('endpointUrl').textContent = './api/index.json';
+        document.getElementById('resultSummary').textContent = `provinces=${S.index?.totals?.provinces} · stations=${S.index?.totals?.stations}`;
+        tbl.classList.add('hidden');
+        pre.classList.remove('hidden');
+        pre.textContent = JSON.stringify(S.index, null, 2);
+        return;
+      }
+
+      if (S.mode === 'tariffs') {
+        const q = trLow(S.tq.trim());
+        const entries = Object.entries(S.tariffs?.tariffs || {})
+          .filter(([op]) => !q || trLow(op).includes(q))
+          .sort((a, b) => (a[1].dc ?? 999) - (b[1].dc ?? 999));
+        document.getElementById('endpointUrl').textContent = './api/tariffs.json';
+        document.getElementById('resultSummary').textContent = `count=${entries.length}`;
+
+        if (S.view === 'json') {
+          tbl.classList.add('hidden');
+          pre.classList.remove('hidden');
+          pre.textContent = JSON.stringify(Object.fromEntries(entries), null, 2);
+        } else {
+          pre.classList.add('hidden');
+          tbl.classList.remove('hidden');
+          tbl.innerHTML = `<table><thead><tr><th>operator</th><th>ac (TL/kWh)</th><th>dc (TL/kWh)</th><th>source</th></tr></thead><tbody>` +
+            entries.map(([op, t]) => `<tr><td>${esc(op)}</td><td>${fmtP(t.ac)}</td><td>${fmtP(t.dc, t.dcMax)}</td><td class="muted">${esc(t.source)}</td></tr>`).join('') +
+            `</tbody></table>`;
+        }
+        return;
+      }
+
+      // stations mode
+      const list = getFilteredStations();
+      document.getElementById('endpointUrl').textContent = `./api/il/${S.city}.json`;
+      document.getElementById('resultSummary').textContent = `matched=${list.length} / total=${S.cityDoc?.count ?? 0}`;
+
+      if (S.view === 'json') {
+        tbl.classList.add('hidden');
+        pre.classList.remove('hidden');
+        pre.textContent = JSON.stringify(list.slice(0, 200), null, 2);
+      } else {
+        pre.classList.add('hidden');
+        tbl.classList.remove('hidden');
+        const rows = list.slice(0, 250).map((s) => {
+          const g = `https://www.google.com/maps/search/?api=1&query=${s.lat},${s.lng}`;
+          return `<tr>
+            <td class="muted">${esc(s.epdkNo || s.id)}</td>
+            <td>${esc(s.operator)}</td>
+            <td>${esc(s.name)}<div class="muted">${esc(s.address || '')}</div></td>
+            <td>${esc(s.district || '—')}</td>
+            <td>${s.maxKw}kW <span class="muted">${esc((s.connectors || []).join(','))}(${s.socketCount || 0})</span></td>
+            <td>${fmtP(s.acPrice)}</td>
+            <td>${fmtP(s.dcPrice, s.dcPriceMax)}</td>
+            <td class="muted">${esc((s.sources || []).join('+'))}</td>
+            <td><a href="${g}" target="_blank" rel="noopener">${s.lat.toFixed(4)},${s.lng.toFixed(4)}</a></td>
+          </tr>`;
+        }).join('');
+        tbl.innerHTML = `<table><thead><tr><th>id/epdk</th><th>operator</th><th>name / address</th><th>district</th><th>kw / sockets</th><th>ac</th><th>dc</th><th>sources</th><th>coords</th></tr></thead><tbody>${rows || '<tr><td colspan="9" class="muted">empty []</td></tr>'}</tbody></table>`;
+      }
+    }
+
+    document.querySelectorAll('[data-mode]').forEach((b) => {
+      b.addEventListener('click', () => {
+        document.querySelectorAll('[data-mode]').forEach((x) => x.classList.remove('active'));
+        b.classList.add('active');
+        S.mode = b.dataset.mode;
+        render();
+      });
+    });
+    document.getElementById('viewToggle').addEventListener('click', (e) => {
+      S.view = S.view === 'table' ? 'json' : 'table';
+      e.target.textContent = `View: ${S.view.toUpperCase()}`;
+      render();
+    });
+    document.getElementById('citySelect').addEventListener('change', (e) => loadCity(e.target.value));
+    document.getElementById('brandSelect').addEventListener('change', (e) => { S.brand = e.target.value; render(); });
+    document.getElementById('powerSelect').addEventListener('change', (e) => { S.power = e.target.value; render(); });
+    document.getElementById('qInput').addEventListener('input', (e) => { S.q = e.target.value; render(); });
+    document.getElementById('tqInput').addEventListener('input', (e) => { S.tq = e.target.value; render(); });
+
+    init();
+  </script>
 </body>
 </html>
