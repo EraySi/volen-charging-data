@@ -3,150 +3,267 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>volen-charging-data · API Inspector</title>
+  <title>Volen Şarj Veritabanı (Tablo Görünümü)</title>
   <style>
     * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
     body {
-      margin: 0;
-      padding: 18px 20px 40px;
-      background: #0B0D10;
-      color: #D8DEE9;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 12.5px;
-      line-height: 1.5;
+      display: flex;
+      flex-direction: column;
+      background: #FFFFFF;
+      color: #1F2328;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      font-size: 13px;
     }
-    a { color: #5EEAD4; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .top {
+    /* Excel-style top toolbar */
+    .toolbar {
       display: flex;
       flex-wrap: wrap;
-      justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid #232832;
-      margin-bottom: 12px;
-    }
-    .title { font-weight: 700; color: #F3F5F8; font-size: 14px; }
-    .meta { color: #8B95A5; font-size: 12px; }
-    .bar {
-      display: flex;
-      flex-wrap: wrap;
       gap: 8px;
-      align-items: center;
-      margin-bottom: 10px;
+      padding: 8px 12px;
+      background: #F6F8FA;
+      border-bottom: 1px solid #D0D7DE;
     }
-    select, input, button {
-      background: #14181F;
-      color: #E5E9F0;
-      border: 1px solid #2A303C;
+    .brand-title {
+      font-weight: 700;
+      font-size: 13.5px;
+      color: #107C41; /* Excel green accent */
+      margin-right: 4px;
+    }
+    .sep {
+      width: 1px;
+      height: 20px;
+      background: #D0D7DE;
+    }
+    select, input[type="search"], button {
+      height: 30px;
+      padding: 0 9px;
+      border: 1px solid #C6CDD5;
       border-radius: 4px;
-      padding: 6px 9px;
+      background: #FFFFFF;
+      color: #1F2328;
       font: inherit;
-      font-size: 12px;
+      font-size: 12.5px;
     }
-    select:focus, input:focus { outline: none; border-color: #5EEAD4; }
-    input[type="search"] { min-width: 220px; flex: 1 1 220px; }
-    button { cursor: pointer; }
-    button.active { background: #E5E9F0; color: #0B0D10; border-color: #E5E9F0; font-weight: 700; }
-    .endpoint {
-      background: #10141A;
-      border: 1px solid #232832;
-      border-radius: 4px;
-      padding: 7px 10px;
-      margin-bottom: 12px;
-      color: #9AA5B4;
+    select:focus, input[type="search"]:focus {
+      outline: none;
+      border-color: #107C41;
+      box-shadow: 0 0 0 2px rgba(16, 124, 65, 0.14);
+    }
+    input[type="search"] {
+      min-width: 210px;
+      flex: 1 1 210px;
+    }
+    button {
+      cursor: pointer;
+      font-weight: 500;
+    }
+    button:hover { background: #EEF2F6; }
+    button.primary {
+      background: #107C41;
+      border-color: #107C41;
+      color: #FFFFFF;
+    }
+    button.primary:hover { background: #0D6535; }
+    button.active {
+      background: #1F2328;
+      border-color: #1F2328;
+      color: #FFFFFF;
+    }
+
+    /* Formula / status bar */
+    .formulabar {
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
+      padding: 5px 12px;
+      background: #FFFFFF;
+      border-bottom: 1px solid #D0D7DE;
+      font-size: 12px;
+      color: #57606A;
     }
-    .method { color: #34D399; font-weight: 700; margin-right: 6px; }
+    .formulabar code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: #0969DA;
+      background: #F6F8FA;
+      padding: 1px 6px;
+      border-radius: 3px;
+      border: 1px solid #E1E4E8;
+    }
+    .formulabar a { color: #0969DA; text-decoration: none; }
+    .formulabar a:hover { text-decoration: underline; }
+
+    /* Spreadsheet grid container */
+    .grid-wrap {
+      flex: 1;
+      overflow: auto;
+      background: #FFFFFF;
+    }
     table {
       width: 100%;
-      border-collapse: collapse;
-      border: 1px solid #232832;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 12.5px;
     }
-    th, td {
-      text-align: left;
-      padding: 6px 9px;
-      border-bottom: 1px solid #1C212A;
-      vertical-align: top;
-    }
-    th {
-      background: #12161D;
-      color: #8B95A5;
+    thead th {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: #F0F3F6;
+      color: #24292F;
       font-weight: 600;
+      text-align: left;
+      padding: 7px 10px;
+      border-right: 1px solid #D0D7DE;
+      border-bottom: 2px solid #BCC4CC;
+      white-space: nowrap;
+      user-select: none;
+    }
+    thead th.sortable { cursor: pointer; }
+    thead th.sortable:hover { background: #E4E9EE; }
+    tbody td {
+      padding: 6px 10px;
+      border-right: 1px solid #E2E6EA;
+      border-bottom: 1px solid #E2E6EA;
+      vertical-align: middle;
       white-space: nowrap;
     }
-    tr:hover td { background: #121720; }
-    .muted { color: #6E7785; }
-    .ok { color: #34D399; }
-    .null { color: #F87171; }
+    tbody td.wrap-cell {
+      white-space: normal;
+      min-width: 200px;
+      max-width: 340px;
+    }
+    tbody tr:nth-child(even) td { background: #FAFBFD; }
+    tbody tr:hover td { background: #EAF6EE; }
+    td.row-num, th.row-num {
+      background: #F0F3F6 !important;
+      color: #57606A;
+      text-align: right;
+      width: 44px;
+      min-width: 44px;
+      font-variant-numeric: tabular-nums;
+      border-right: 1px solid #C6CDD5;
+    }
+    td.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    .p-null { color: #B42318; font-style: italic; }
+    .p-val { font-weight: 600; color: #107C41; }
+    .tag {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 3px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .t-hpc { background: #DCFCE7; color: #166534; }
+    .t-dc { background: #FEF3C7; color: #92400E; }
+    .t-ac { background: #E0F2FE; color: #075985; }
+    .map-a { color: #0969DA; text-decoration: none; }
+    .map-a:hover { text-decoration: underline; }
     pre {
       margin: 0;
-      background: #10141A;
-      border: 1px solid #232832;
-      border-radius: 4px;
-      padding: 12px;
-      overflow-x: auto;
-      max-height: 75vh;
+      padding: 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 12px;
       line-height: 1.45;
+      background: #FFFFFF;
+      color: #1F2328;
+    }
+
+    /* Excel-style bottom sheet tabs */
+    .sheet-tabs {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 12px;
+      background: #F0F3F6;
+      border-top: 1px solid #C6CDD5;
+    }
+    .sheet-tab {
+      height: 28px;
+      padding: 0 14px;
+      border: 1px solid #C6CDD5;
+      border-radius: 4px;
+      background: #E7ECF0;
+      color: #24292F;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .sheet-tab.active {
+      background: #FFFFFF;
+      color: #107C41;
+      border-color: #107C41;
+      font-weight: 700;
+    }
+    .sheet-info {
+      margin-left: auto;
+      font-size: 12px;
+      color: #57606A;
+      font-variant-numeric: tabular-nums;
     }
     .hidden { display: none; }
   </style>
 </head>
 <body>
-  <div class="top">
+  <!-- Top Excel-like Toolbar -->
+  <div class="toolbar">
+    <span class="brand-title">Volen Şarj DB</span>
+    <span class="sep"></span>
+
+    <div id="stationControls" style="display:flex;flex-wrap:wrap;gap:6px;flex:1;align-items:center;">
+      <select id="citySelect" title="İl seç"></select>
+      <select id="brandSelect" title="Marka seç"></select>
+      <select id="powerSelect" title="Güç filtresi">
+        <option value="ALL">Güç: Tümü</option>
+        <option value="AC">AC (≤22 kW)</option>
+        <option value="DC">DC (Hızlı)</option>
+        <option value="HPC">HPC (120+ kW)</option>
+        <option value="NOPRICE">Sadece Fiyatı Boşlar</option>
+      </select>
+      <input id="qInput" type="search" placeholder="Ara: istasyon adı, ilçe, adres, EPDK No..." />
+    </div>
+
+    <div id="tariffControls" class="hidden" style="display:flex;gap:6px;flex:1;align-items:center;">
+      <input id="tqInput" type="search" placeholder="Marka ara (ör. Trugo, Astor, Sepaş, ZES, Tesla)..." />
+    </div>
+
+    <button id="csvBtn" class="primary">Excel / CSV İndir</button>
+    <button id="jsonBtn">Ham JSON</button>
+  </div>
+
+  <!-- Status / API Endpoint Bar -->
+  <div class="formulabar">
     <div>
-      <span class="title">volen-charging-data/api</span>
-      <span class="meta" id="metaLine"> · loading...</span>
+      Kaynak: <a id="apiLink" href="./api/il/kocaeli.json" target="_blank"><code id="apiPath">./api/il/kocaeli.json</code></a>
+      · <span id="syncInfo">Yükleniyor...</span>
     </div>
-    <div class="meta">
-      <a href="./api/index.json" target="_blank">/api/index.json</a> ·
-      <a href="./api/tariffs.json" target="_blank">/api/tariffs.json</a> ·
-      <a id="rawCityLink" href="./api/il/kocaeli.json" target="_blank">/api/il/kocaeli.json</a>
-    </div>
+    <div id="rowSummary">—</div>
   </div>
 
-  <div class="bar">
-    <button class="active" data-mode="stations">GET /api/il/{slug}.json</button>
-    <button data-mode="tariffs">GET /api/tariffs.json</button>
-    <button data-mode="index">GET /api/index.json</button>
-    <span style="flex:1"></span>
-    <button id="viewToggle">View: TABLE</button>
+  <!-- Main Grid / JSON Area -->
+  <div class="grid-wrap" id="gridWrap">
+    <div id="tableBox"></div>
+    <pre id="jsonBox" class="hidden"></pre>
   </div>
 
-  <div class="bar" id="stationFilters">
-    <select id="citySelect"></select>
-    <select id="brandSelect"></select>
-    <select id="powerSelect">
-      <option value="ALL">power=ALL</option>
-      <option value="AC">power=AC</option>
-      <option value="DC">power=DC</option>
-      <option value="HPC">power=HPC(120+)</option>
-      <option value="NOPRICE">price=null</option>
-    </select>
-    <input id="qInput" type="search" placeholder="filter: name, district, address, epdkNo..." />
+  <!-- Excel-style Bottom Sheet Tabs -->
+  <div class="sheet-tabs">
+    <button class="sheet-tab active" data-sheet="stations">İstasyonlar</button>
+    <button class="sheet-tab" data-sheet="tariffs">Marka Tarifeleri</button>
+    <button class="sheet-tab" data-sheet="index">Özet (index.json)</button>
+    <span class="sheet-info" id="bottomTotals">—</span>
   </div>
-
-  <div class="bar hidden" id="tariffFilters">
-    <input id="tqInput" type="search" placeholder="filter operator..." />
-  </div>
-
-  <div class="endpoint">
-    <div><span class="method">GET</span><span id="endpointUrl">./api/il/kocaeli.json</span></div>
-    <div id="resultSummary">—</div>
-  </div>
-
-  <div id="tableContainer"></div>
-  <pre id="jsonContainer" class="hidden"></pre>
 
   <script>
     const S = {
-      mode: 'stations', // stations | tariffs | index
-      view: 'table',    // table | json
+      sheet: 'stations',
+      showJson: false,
       index: null,
       tariffs: null,
       city: 'kocaeli',
@@ -155,12 +272,33 @@
       power: 'ALL',
       q: '',
       tq: '',
+      sortKey: 'maxKw',
+      sortDir: 'desc',
+      tSortKey: 'dc',
+      tSortDir: 'asc',
     };
-    const cache = new Map();
+    const cityCache = new Map();
 
     const esc = (v) => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     const trLow = (v) => String(v ?? '').replace(/İ/g, 'i').replace(/I/g, 'ı').toLowerCase();
-    const fmtP = (v, m) => v == null ? '<span class="null">null</span>' : (m && m > v ? `${v}-${m}` : `${v}`);
+
+    function fmtTry(v, maxV) {
+      if (typeof v !== 'number' || !Number.isFinite(v)) return '<span class="p-null">yok</span>';
+      const s = v.toFixed(2).replace('.', ',');
+      if (typeof maxV === 'number' && maxV > v) {
+        return `<span class="p-val">${s}–${maxV.toFixed(2).replace('.', ',')} ₺</span>`;
+      }
+      return `<span class="p-val">${s} ₺</span>`;
+    }
+
+    function fmtDate(iso) {
+      if (!iso) return '—';
+      try {
+        return new Date(iso).toLocaleString('tr-TR', { dateStyle: 'short', timeStyle: 'short' });
+      } catch {
+        return iso;
+      }
+    }
 
     async function init() {
       const [ir, tr] = await Promise.all([fetch('./api/index.json'), fetch('./api/tariffs.json')]);
@@ -168,13 +306,14 @@
       S.tariffs = await tr.json();
 
       const t = S.index.totals || {};
-      const src = S.index.sources || {};
-      document.getElementById('metaLine').textContent =
-        ` · synced=${S.index.generatedAtUtc} · stations=${t.stations} · priced=${t.pricedPercent}% · osm=+${src.osm_overpass?.added ?? 0}`;
+      document.getElementById('syncInfo').textContent =
+        `Son güncelleme: ${fmtDate(S.index.generatedAtUtc)} (EPDK: ${S.index.epdkUpdatedAt || '—'})`;
+      document.getElementById('bottomTotals').textContent =
+        `TR Toplam: ${(t.stations || 0).toLocaleString('tr-TR')} istasyon · %${t.pricedPercent ?? 0} fiyatlı · ${t.provinces || 0} il`;
 
       const provs = [...(S.index.provinces || [])].sort((a, b) => a.city.localeCompare(b.city, 'tr'));
       const csel = document.getElementById('citySelect');
-      csel.innerHTML = provs.map((p) => `<option value="${esc(p.slug)}">${esc(p.slug)} (${p.count})</option>`).join('');
+      csel.innerHTML = provs.map((p) => `<option value="${esc(p.slug)}">${esc(p.city)} (${p.count})</option>`).join('');
       if (provs.some((p) => p.slug === S.city)) csel.value = S.city;
 
       await loadCity(csel.value);
@@ -183,22 +322,19 @@
     async function loadCity(slug) {
       S.city = slug;
       S.brand = 'ALL';
-      const link = document.getElementById('rawCityLink');
-      link.href = `./api/il/${slug}.json`;
-      link.textContent = `/api/il/${slug}.json`;
-
-      if (!cache.has(slug)) {
+      if (!cityCache.has(slug)) {
         const res = await fetch(`./api/il/${slug}.json`);
-        cache.set(slug, await res.json());
+        cityCache.set(slug, await res.json());
       }
-      S.cityDoc = cache.get(slug);
+      S.cityDoc = cityCache.get(slug);
 
       const counts = new Map();
       for (const st of S.cityDoc.stations || []) {
         counts.set(st.operator, (counts.get(st.operator) || 0) + 1);
       }
       const bsel = document.getElementById('brandSelect');
-      bsel.innerHTML = `<option value="ALL">operator=ALL (${counts.size})</option>` +
+      bsel.innerHTML =
+        `<option value="ALL">Marka: Tümü (${counts.size})</option>` +
         [...counts.entries()]
           .sort((a, b) => b[1] - a[1])
           .map(([op, n]) => `<option value="${esc(op)}">${esc(op)} (${n})</option>`)
@@ -208,7 +344,7 @@
 
     function getFilteredStations() {
       const q = trLow(S.q.trim());
-      return (S.cityDoc?.stations || []).filter((s) => {
+      const filtered = (S.cityDoc?.stations || []).filter((s) => {
         if (S.brand !== 'ALL' && s.operator !== S.brand) return false;
         if (S.power === 'AC' && !s.hasAc) return false;
         if (S.power === 'DC' && !s.hasDc) return false;
@@ -220,93 +356,236 @@
         }
         return true;
       });
+
+      const dir = S.sortDir === 'asc' ? 1 : -1;
+      const k = S.sortKey;
+      return filtered.sort((a, b) => {
+        if (k === 'maxKw' || k === 'socketCount') return ((a[k] || 0) - (b[k] || 0)) * dir;
+        if (k === 'acPrice' || k === 'dcPrice') {
+          const av = a[k] ?? (dir === 1 ? 9999 : -1);
+          const bv = b[k] ?? (dir === 1 ? 9999 : -1);
+          return (av - bv) * dir;
+        }
+        return String(a[k] || '').localeCompare(String(b[k] || ''), 'tr') * dir;
+      });
+    }
+
+    function getFilteredTariffs() {
+      const q = trLow(S.tq.trim());
+      const list = Object.entries(S.tariffs?.tariffs || {})
+        .map(([operator, t]) => ({ operator, ac: t.ac ?? null, dc: t.dc ?? null, dcMax: t.dcMax ?? t.dc ?? null, source: t.source || '' }))
+        .filter((x) => !q || trLow(x.operator).includes(q));
+      const dir = S.tSortDir === 'asc' ? 1 : -1;
+      const k = S.tSortKey;
+      return list.sort((a, b) => {
+        if (k === 'ac' || k === 'dc') {
+          const av = a[k] ?? (dir === 1 ? 9999 : -1);
+          const bv = b[k] ?? (dir === 1 ? 9999 : -1);
+          return (av - bv) * dir;
+        }
+        return String(a[k] || '').localeCompare(String(b[k] || ''), 'tr') * dir;
+      });
+    }
+
+    function arrow(activeKey, key, dir) {
+      if (activeKey !== key) return '';
+      return dir === 'asc' ? ' ▲' : ' ▼';
     }
 
     function render() {
-      const tbl = document.getElementById('tableContainer');
-      const pre = document.getElementById('jsonContainer');
-      document.getElementById('stationFilters').classList.toggle('hidden', S.mode !== 'stations');
-      document.getElementById('tariffFilters').classList.toggle('hidden', S.mode !== 'tariffs');
+      const tBox = document.getElementById('tableBox');
+      const jBox = document.getElementById('jsonBox');
+      const sCtrl = document.getElementById('stationControls');
+      const tCtrl = document.getElementById('tariffControls');
+      const apiLink = document.getElementById('apiLink');
+      const apiPath = document.getElementById('apiPath');
 
-      if (S.mode === 'index') {
-        document.getElementById('endpointUrl').textContent = './api/index.json';
-        document.getElementById('resultSummary').textContent = `provinces=${S.index?.totals?.provinces} · stations=${S.index?.totals?.stations}`;
-        tbl.classList.add('hidden');
-        pre.classList.remove('hidden');
-        pre.textContent = JSON.stringify(S.index, null, 2);
+      sCtrl.style.display = S.sheet === 'stations' ? 'flex' : 'none';
+      tCtrl.style.display = S.sheet === 'tariffs' ? 'flex' : 'none';
+      document.getElementById('csvBtn').classList.toggle('hidden', S.sheet === 'index');
+
+      if (S.sheet === 'index') {
+        apiLink.href = './api/index.json';
+        apiPath.textContent = './api/index.json';
+        document.getElementById('rowSummary').textContent = 'Genel özet ve kaynak sağlık raporu';
+        tBox.classList.add('hidden');
+        jBox.classList.remove('hidden');
+        jBox.textContent = JSON.stringify(S.index, null, 2);
         return;
       }
 
-      if (S.mode === 'tariffs') {
-        const q = trLow(S.tq.trim());
-        const entries = Object.entries(S.tariffs?.tariffs || {})
-          .filter(([op]) => !q || trLow(op).includes(q))
-          .sort((a, b) => (a[1].dc ?? 999) - (b[1].dc ?? 999));
-        document.getElementById('endpointUrl').textContent = './api/tariffs.json';
-        document.getElementById('resultSummary').textContent = `count=${entries.length}`;
+      if (S.sheet === 'tariffs') {
+        const list = getFilteredTariffs();
+        apiLink.href = './api/tariffs.json';
+        apiPath.textContent = './api/tariffs.json';
+        document.getElementById('rowSummary').textContent = `${list.length} marka tarifesi`;
 
-        if (S.view === 'json') {
-          tbl.classList.add('hidden');
-          pre.classList.remove('hidden');
-          pre.textContent = JSON.stringify(Object.fromEntries(entries), null, 2);
-        } else {
-          pre.classList.add('hidden');
-          tbl.classList.remove('hidden');
-          tbl.innerHTML = `<table><thead><tr><th>operator</th><th>ac (TL/kWh)</th><th>dc (TL/kWh)</th><th>source</th></tr></thead><tbody>` +
-            entries.map(([op, t]) => `<tr><td>${esc(op)}</td><td>${fmtP(t.ac)}</td><td>${fmtP(t.dc, t.dcMax)}</td><td class="muted">${esc(t.source)}</td></tr>`).join('') +
-            `</tbody></table>`;
+        if (S.showJson) {
+          tBox.classList.add('hidden');
+          jBox.classList.remove('hidden');
+          jBox.textContent = JSON.stringify(list, null, 2);
+          return;
         }
+        jBox.classList.add('hidden');
+        tBox.classList.remove('hidden');
+        tBox.innerHTML = `
+          <table>
+            <thead>
+              <tr>
+                <th class="row-num">#</th>
+                <th class="sortable" data-tsort="operator">Marka${arrow(S.tSortKey, 'operator', S.tSortDir)}</th>
+                <th class="sortable" data-tsort="ac">AC (TL/kWh)${arrow(S.tSortKey, 'ac', S.tSortDir)}</th>
+                <th class="sortable" data-tsort="dc">DC (TL/kWh)${arrow(S.tSortKey, 'dc', S.tSortDir)}</th>
+                <th class="sortable" data-tsort="source">Kaynak${arrow(S.tSortKey, 'source', S.tSortDir)}</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${list.map((t, i) => `
+                <tr>
+                  <td class="row-num">${i + 1}</td>
+                  <td><strong>${esc(t.operator)}</strong></td>
+                  <td class="num">${fmtTry(t.ac)}</td>
+                  <td class="num">${fmtTry(t.dc, t.dcMax)}</td>
+                  <td>${esc(t.source)}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>`;
+        tBox.querySelectorAll('[data-tsort]').forEach((th) => {
+          th.addEventListener('click', () => {
+            const k = th.dataset.tsort;
+            if (S.tSortKey === k) S.tSortDir = S.tSortDir === 'asc' ? 'desc' : 'asc';
+            else { S.tSortKey = k; S.tSortDir = 'asc'; }
+            render();
+          });
+        });
         return;
       }
 
-      // stations mode
+      // stations sheet
       const list = getFilteredStations();
-      document.getElementById('endpointUrl').textContent = `./api/il/${S.city}.json`;
-      document.getElementById('resultSummary').textContent = `matched=${list.length} / total=${S.cityDoc?.count ?? 0}`;
+      apiLink.href = `./api/il/${S.city}.json`;
+      apiPath.textContent = `./api/il/${S.city}.json`;
+      document.getElementById('rowSummary').textContent =
+        `${S.cityDoc?.city || S.city}: ${list.length} / ${S.cityDoc?.count ?? 0} satır`;
 
-      if (S.view === 'json') {
-        tbl.classList.add('hidden');
-        pre.classList.remove('hidden');
-        pre.textContent = JSON.stringify(list.slice(0, 200), null, 2);
-      } else {
-        pre.classList.add('hidden');
-        tbl.classList.remove('hidden');
-        const rows = list.slice(0, 250).map((s) => {
-          const g = `https://www.google.com/maps/search/?api=1&query=${s.lat},${s.lng}`;
-          return `<tr>
-            <td class="muted">${esc(s.epdkNo || s.id)}</td>
-            <td>${esc(s.operator)}</td>
-            <td>${esc(s.name)}<div class="muted">${esc(s.address || '')}</div></td>
-            <td>${esc(s.district || '—')}</td>
-            <td>${s.maxKw}kW <span class="muted">${esc((s.connectors || []).join(','))}(${s.socketCount || 0})</span></td>
-            <td>${fmtP(s.acPrice)}</td>
-            <td>${fmtP(s.dcPrice, s.dcPriceMax)}</td>
-            <td class="muted">${esc((s.sources || []).join('+'))}</td>
-            <td><a href="${g}" target="_blank" rel="noopener">${s.lat.toFixed(4)},${s.lng.toFixed(4)}</a></td>
-          </tr>`;
-        }).join('');
-        tbl.innerHTML = `<table><thead><tr><th>id/epdk</th><th>operator</th><th>name / address</th><th>district</th><th>kw / sockets</th><th>ac</th><th>dc</th><th>sources</th><th>coords</th></tr></thead><tbody>${rows || '<tr><td colspan="9" class="muted">empty []</td></tr>'}</tbody></table>`;
+      if (S.showJson) {
+        tBox.classList.add('hidden');
+        jBox.classList.remove('hidden');
+        jBox.textContent = JSON.stringify(list, null, 2);
+        return;
       }
+      jBox.classList.add('hidden');
+      tBox.classList.remove('hidden');
+
+      const rows = list.map((s, i) => {
+        const tier = s.hasDc && s.maxKw >= 120 ? 'HPC' : s.hasDc ? 'DC' : 'AC';
+        const tcls = tier === 'HPC' ? 't-hpc' : tier === 'DC' ? 't-dc' : 't-ac';
+        const gmaps = `https://www.google.com/maps/search/?api=1&query=${s.lat},${s.lng}`;
+        return `
+          <tr>
+            <td class="row-num">${i + 1}</td>
+            <td><strong>${esc(s.operator)}</strong></td>
+            <td class="wrap-cell">${esc(s.name)}</td>
+            <td>${esc(s.district || '—')}</td>
+            <td><span class="tag ${tcls}">${tier}</span></td>
+            <td class="num">${s.maxKw} kW</td>
+            <td class="num">${fmtTry(s.acPrice)}</td>
+            <td class="num">${fmtTry(s.dcPrice, s.dcPriceMax)}</td>
+            <td>${esc((s.connectors || []).join(', '))}${s.socketCount ? ` (${s.socketCount})` : ''}</td>
+            <td class="wrap-cell">${esc(s.address || '—')}</td>
+            <td>${esc(s.epdkNo || s.id)}</td>
+            <td>${esc((s.sources || []).join(' + '))}</td>
+            <td><a class="map-a" href="${gmaps}" target="_blank" rel="noopener">${s.lat.toFixed(5)}, ${s.lng.toFixed(5)}</a></td>
+          </tr>`;
+      }).join('');
+
+      tBox.innerHTML = `
+        <table>
+          <thead>
+            <tr>
+              <th class="row-num">#</th>
+              <th class="sortable" data-sort="operator">Marka${arrow(S.sortKey, 'operator', S.sortDir)}</th>
+              <th class="sortable" data-sort="name">İstasyon Adı${arrow(S.sortKey, 'name', S.sortDir)}</th>
+              <th class="sortable" data-sort="district">İlçe${arrow(S.sortKey, 'district', S.sortDir)}</th>
+              <th>Tip</th>
+              <th class="sortable" data-sort="maxKw">Güç${arrow(S.sortKey, 'maxKw', S.sortDir)}</th>
+              <th class="sortable" data-sort="acPrice">AC Fiyat${arrow(S.sortKey, 'acPrice', S.sortDir)}</th>
+              <th class="sortable" data-sort="dcPrice">DC Fiyat${arrow(S.sortKey, 'dcPrice', S.sortDir)}</th>
+              <th>Soketler</th>
+              <th>Adres</th>
+              <th>EPDK / ID</th>
+              <th>Kaynaklar</th>
+              <th>Koordinat (Harita)</th>
+            </tr>
+          </thead>
+          <tbody>${rows || '<tr><td colspan="13" style="text-align:center;padding:24px;color:#57606A;">Kayıt bulunamadı.</td></tr>'}</tbody>
+        </table>`;
+
+      tBox.querySelectorAll('[data-sort]').forEach((th) => {
+        th.addEventListener('click', () => {
+          const k = th.dataset.sort;
+          if (S.sortKey === k) S.sortDir = S.sortDir === 'asc' ? 'desc' : 'asc';
+          else { S.sortKey = k; S.sortDir = k === 'maxKw' ? 'desc' : 'asc'; }
+          render();
+        });
+      });
     }
 
-    document.querySelectorAll('[data-mode]').forEach((b) => {
-      b.addEventListener('click', () => {
-        document.querySelectorAll('[data-mode]').forEach((x) => x.classList.remove('active'));
-        b.classList.add('active');
-        S.mode = b.dataset.mode;
-        render();
-      });
-    });
-    document.getElementById('viewToggle').addEventListener('click', (e) => {
-      S.view = S.view === 'table' ? 'json' : 'table';
-      e.target.textContent = `View: ${S.view.toUpperCase()}`;
-      render();
-    });
+    function downloadCsv() {
+      const csvEsc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+      let csvLines = [];
+      let filename = 'volen-data.csv';
+
+      if (S.sheet === 'tariffs') {
+        const list = getFilteredTariffs();
+        filename = 'volen-tarifeler.csv';
+        csvLines.push(['Marka', 'AC (TL/kWh)', 'DC (TL/kWh)', 'DC Max', 'Kaynak'].map(csvEsc).join(';'));
+        for (const t of list) {
+          csvLines.push([t.operator, t.ac ?? '', t.dc ?? '', t.dcMax ?? '', t.source].map(csvEsc).join(';'));
+        }
+      } else {
+        const list = getFilteredStations();
+        filename = `volen-${S.city}.csv`;
+        csvLines.push(['Marka', 'İstasyon Adı', 'İl', 'İlçe', 'Güç (kW)', 'AC Fiyat', 'DC Fiyat', 'Soketler', 'Soket Sayısı', 'Adres', 'EPDK No', 'Kaynaklar', 'Enlem', 'Boylam'].map(csvEsc).join(';'));
+        for (const s of list) {
+          csvLines.push([
+            s.operator, s.name, s.city || S.cityDoc?.city || '', s.district || '',
+            s.maxKw, s.acPrice ?? '', s.dcPrice ?? '',
+            (s.connectors || []).join(', '), s.socketCount ?? '',
+            s.address || '', s.epdkNo || s.id, (s.sources || []).join('+'), s.lat, s.lng
+          ].map(csvEsc).join(';'));
+        }
+      }
+
+      const blob = new Blob(['\uFEFF' + csvLines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
     document.getElementById('citySelect').addEventListener('change', (e) => loadCity(e.target.value));
     document.getElementById('brandSelect').addEventListener('change', (e) => { S.brand = e.target.value; render(); });
     document.getElementById('powerSelect').addEventListener('change', (e) => { S.power = e.target.value; render(); });
     document.getElementById('qInput').addEventListener('input', (e) => { S.q = e.target.value; render(); });
     document.getElementById('tqInput').addEventListener('input', (e) => { S.tq = e.target.value; render(); });
+    document.getElementById('csvBtn').addEventListener('click', downloadCsv);
+    document.getElementById('jsonBtn').addEventListener('click', (e) => {
+      S.showJson = !S.showJson;
+      e.target.classList.toggle('active', S.showJson);
+      render();
+    });
+    document.querySelectorAll('.sheet-tab').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.sheet-tab').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        S.sheet = btn.dataset.sheet;
+        render();
+      });
+    });
 
     init();
   </script>
