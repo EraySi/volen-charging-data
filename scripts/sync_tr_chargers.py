@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Volen EV Charging Data — Daily Multi-Source Sync Pipeline
-Runs once a day via GitHub Actions (06:00 TR / 03:00 UTC) and publishes
+Runs once a day via GitHub Actions (03:00 TR / 00:00 UTC) and publishes
 normalized, deduplicated, price-enriched Turkey charging station JSON files
 under docs/api/ for GitHub Pages CDN consumption.
 

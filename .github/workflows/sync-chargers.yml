@@ -2,9 +2,13 @@ name: Daily Turkey EV Charging Sync
 
 on:
   schedule:
-    # Every day at 03:00 UTC (06:00 Europe/Istanbul)
-    - cron: '0 3 * * *'
+    # Target: 03:00 Europe/Istanbul (00:00 UTC). GitHub can start scheduled runs hours late,
+    # so try hourly around the target; the first run of the UTC day syncs and the rest skip.
+    - cron: '7 21-23,0-6 * * *'
   workflow_dispatch:
+
+concurrency:
+  group: sync-chargers
 
 permissions:
   contents: write
@@ -15,16 +19,34 @@ jobs:
     steps:
       - name: Checkout data repository
         uses: actions/checkout@v4
+        with:
+          # Latest commit, not the one from trigger time: a late run must see tonight's data.
+          ref: main
+
+      - name: Check whether tonight's data already exists
+        id: check
+        run: |
+          generated=$(jq -r '.generatedAtUtc // "" | .[0:10]' docs/api/index.json || true)
+          today=$(date -u +'%Y-%m-%d')
+          if [ "$GITHUB_EVENT_NAME" = "schedule" ] && [ "$generated" = "$today" ]; then
+            echo "Data for $today already published, skipping."
+            echo "needed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "needed=true" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Set up Python
+        if: steps.check.outputs.needed == 'true'
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
 
       - name: Run multi-source EV charging sync
+        if: steps.check.outputs.needed == 'true'
         run: python3 scripts/sync_tr_chargers.py
 
       - name: Commit & push updated JSON files
+        if: steps.check.outputs.needed == 'true'
         run: |
           git config user.name "volen-sync-bot"
           git config user.email "volen-sync-bot@users.noreply.github.com"
