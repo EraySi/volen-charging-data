@@ -1,5 +1,5 @@
 {
-  "generatedAtUtc": "2026-12-25T10:55:20Z",
+  "generatedAtUtc": "2026-12-26T09:21:33Z",
   "count": 171,
   "tariffs": {
     "Vzx Şarj": {
@@ -315,9 +315,9 @@
       "source": "sarjfiyatlari"
     },
     "Tesla SC": {
-      "ac": 8.9,
-      "dc": 11.7,
-      "dcMax": 11.7,
+      "ac": null,
+      "dc": 10.4,
+      "dcMax": 13.0,
       "source": "sarjfiyatlari"
     },
     "Voltrun": {

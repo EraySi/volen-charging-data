@@ -1,18 +1,18 @@
 {
   "name": "Volen Turkey EV Charging Dataset",
-  "generatedAtUtc": "2026-12-25T10:55:20Z",
-  "epdkUpdatedAt": "2026-12-24",
-  "elapsedSeconds": 20.83,
+  "generatedAtUtc": "2026-12-26T09:21:33Z",
+  "epdkUpdatedAt": "2026-12-25",
+  "elapsedSeconds": 17.55,
   "totals": {
     "provinces": 81,
-    "stations": 12941,
-    "pricedStations": 12524,
-    "pricedPercent": 96.78
+    "stations": 12949,
+    "pricedStations": 12529,
+    "pricedPercent": 96.76
   },
   "sources": {
     "esarjradar_epdk": {
-      "stations": 12510,
-      "updated": "2026-12-24"
+      "stations": 12518,
+      "updated": "2026-12-25"
     },
     "osm_overpass": {
       "fetched": 805,
@@ -21,7 +21,7 @@
       "mirror": "https://maps.mail.ru/osm/tools/overpass/api/interpreter"
     },
     "sarjfiyatlari": {
-      "tariffs": 54
+      "tariffs": 52
     },
     "enucuzsarj": {
       "tariffs": 8
@@ -31,7 +31,7 @@
     {
       "slug": "adana",
       "city": "Adana",
-      "count": 208
+      "count": 209
     },
     {
       "slug": "adiyaman",
@@ -61,7 +61,7 @@
     {
       "slug": "ankara",
       "city": "Ankara",
-      "count": 1210
+      "count": 1212
     },
     {
       "slug": "antalya",
@@ -211,7 +211,7 @@
     {
       "slug": "hatay",
       "city": "Hatay",
-      "count": 76
+      "count": 77
     },
     {
       "slug": "igdir",
@@ -286,7 +286,7 @@
     {
       "slug": "kocaeli",
       "city": "Kocaeli",
-      "count": 323
+      "count": 325
     },
     {
       "slug": "konya",
@@ -321,7 +321,7 @@
     {
       "slug": "mugla",
       "city": "Muğla",
-      "count": 442
+      "count": 443
     },
     {
       "slug": "mus",
@@ -331,7 +331,7 @@
     {
       "slug": "nevsehir",
       "city": "Nevşehir",
-      "count": 140
+      "count": 141
     },
     {
       "slug": "nigde",
