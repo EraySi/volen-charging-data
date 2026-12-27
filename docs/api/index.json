@@ -1,8 +1,8 @@
 {
   "name": "Volen Turkey EV Charging Dataset",
-  "generatedAtUtc": "2026-12-26T09:21:33Z",
-  "epdkUpdatedAt": "2026-12-25",
-  "elapsedSeconds": 17.55,
+  "generatedAtUtc": "2026-12-27T00:39:25Z",
+  "epdkUpdatedAt": "2026-12-26",
+  "elapsedSeconds": 13.08,
   "totals": {
     "provinces": 81,
     "stations": 12949,
@@ -11,13 +11,13 @@
   },
   "sources": {
     "esarjradar_epdk": {
-      "stations": 12518,
-      "updated": "2026-12-25"
+      "stations": 12516,
+      "updated": "2026-12-26"
     },
     "osm_overpass": {
-      "fetched": 805,
-      "matched": 374,
-      "added": 431,
+      "fetched": 808,
+      "matched": 375,
+      "added": 433,
       "mirror": "https://maps.mail.ru/osm/tools/overpass/api/interpreter"
     },
     "sarjfiyatlari": {
@@ -31,7 +31,7 @@
     {
       "slug": "adana",
       "city": "Adana",
-      "count": 209
+      "count": 208
     },
     {
       "slug": "adiyaman",
@@ -61,12 +61,12 @@
     {
       "slug": "ankara",
       "city": "Ankara",
-      "count": 1212
+      "count": 1211
     },
     {
       "slug": "antalya",
       "city": "Antalya",
-      "count": 821
+      "count": 820
     },
     {
       "slug": "ardahan",
@@ -131,7 +131,7 @@
     {
       "slug": "bursa",
       "city": "Bursa",
-      "count": 590
+      "count": 591
     },
     {
       "slug": "canakkale",
@@ -171,7 +171,7 @@
     {
       "slug": "elazig",
       "city": "Elazığ",
-      "count": 68
+      "count": 69
     },
     {
       "slug": "erzincan",
@@ -226,12 +226,12 @@
     {
       "slug": "istanbul",
       "city": "İstanbul",
-      "count": 2492
+      "count": 2493
     },
     {
       "slug": "izmir",
       "city": "İzmir",
-      "count": 584
+      "count": 583
     },
     {
       "slug": "kahramanmaras",
@@ -261,7 +261,7 @@
     {
       "slug": "kayseri",
       "city": "Kayseri",
-      "count": 363
+      "count": 364
     },
     {
       "slug": "kilis",
@@ -276,7 +276,7 @@
     {
       "slug": "kirklareli",
       "city": "Kırklareli",
-      "count": 58
+      "count": 59
     },
     {
       "slug": "kirsehir",
@@ -361,7 +361,7 @@
     {
       "slug": "samsun",
       "city": "Samsun",
-      "count": 174
+      "count": 173
     },
     {
       "slug": "sanliurfa",
