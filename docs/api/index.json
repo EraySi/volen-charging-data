@@ -1,23 +1,23 @@
 {
   "name": "Volen Turkey EV Charging Dataset",
-  "generatedAtUtc": "2026-12-29T03:39:11Z",
-  "epdkUpdatedAt": "2026-12-28",
-  "elapsedSeconds": 17.42,
+  "generatedAtUtc": "2026-12-30T01:51:29Z",
+  "epdkUpdatedAt": "2026-12-29",
+  "elapsedSeconds": 18.94,
   "totals": {
     "provinces": 81,
     "stations": 12959,
-    "pricedStations": 12537,
+    "pricedStations": 12536,
     "pricedPercent": 96.74
   },
   "sources": {
     "esarjradar_epdk": {
-      "stations": 12523,
-      "updated": "2026-12-28"
+      "stations": 12522,
+      "updated": "2026-12-29"
     },
     "osm_overpass": {
-      "fetched": 813,
+      "fetched": 814,
       "matched": 377,
-      "added": 436,
+      "added": 437,
       "mirror": "https://maps.mail.ru/osm/tools/overpass/api/interpreter"
     },
     "sarjfiyatlari": {
@@ -61,12 +61,12 @@
     {
       "slug": "ankara",
       "city": "Ankara",
-      "count": 1211
+      "count": 1210
     },
     {
       "slug": "antalya",
       "city": "Antalya",
-      "count": 820
+      "count": 821
     },
     {
       "slug": "ardahan",
@@ -131,7 +131,7 @@
     {
       "slug": "bursa",
       "city": "Bursa",
-      "count": 591
+      "count": 592
     },
     {
       "slug": "canakkale",
@@ -226,12 +226,12 @@
     {
       "slug": "istanbul",
       "city": "İstanbul",
-      "count": 2495
+      "count": 2493
     },
     {
       "slug": "izmir",
       "city": "İzmir",
-      "count": 583
+      "count": 584
     },
     {
       "slug": "kahramanmaras",
