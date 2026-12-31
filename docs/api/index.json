@@ -1,8 +1,8 @@
 {
   "name": "Volen Turkey EV Charging Dataset",
-  "generatedAtUtc": "2026-12-30T01:51:29Z",
-  "epdkUpdatedAt": "2026-12-29",
-  "elapsedSeconds": 18.94,
+  "generatedAtUtc": "2026-12-31T01:41:04Z",
+  "epdkUpdatedAt": "2026-12-30",
+  "elapsedSeconds": 30.96,
   "totals": {
     "provinces": 81,
     "stations": 12959,
@@ -12,7 +12,7 @@
   "sources": {
     "esarjradar_epdk": {
       "stations": 12522,
-      "updated": "2026-12-29"
+      "updated": "2026-12-30"
     },
     "osm_overpass": {
       "fetched": 814,
@@ -231,7 +231,7 @@
     {
       "slug": "izmir",
       "city": "İzmir",
-      "count": 584
+      "count": 585
     },
     {
       "slug": "kahramanmaras",
@@ -261,7 +261,7 @@
     {
       "slug": "kayseri",
       "city": "Kayseri",
-      "count": 364
+      "count": 363
     },
     {
       "slug": "kilis",
