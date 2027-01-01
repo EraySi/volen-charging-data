@@ -1,12 +1,12 @@
 {
-  "generatedAtUtc": "2027-01-01T08:24:29Z",
-  "count": 171,
+  "generatedAtUtc": "2027-01-01T08:44:29Z",
+  "count": 172,
   "tariffs": {
     "360° Enerji": {
       "ac": 8.99,
-      "dc": 11.49,
-      "dcMax": 11.49,
-      "source": "epdk_daily"
+      "dc": 12.49,
+      "dcMax": 12.49,
+      "source": "autopedya_official"
     },
     "3a": {
       "ac": 7.95,
@@ -16,9 +16,9 @@
     },
     "5 Şarj": {
       "ac": 8.99,
-      "dc": 15.99,
-      "dcMax": 15.99,
-      "source": "epdk_daily"
+      "dc": 15.9,
+      "dcMax": 15.9,
+      "source": "sarjfiyatlari"
     },
     "Aarcona": {
       "ac": 9.9,
@@ -51,10 +51,10 @@
       "source": "epdk_daily"
     },
     "Aksa": {
-      "ac": 8.99,
-      "dc": 12.49,
-      "dcMax": 12.49,
-      "source": "epdk_daily"
+      "ac": 9.9,
+      "dc": 11.99,
+      "dcMax": 13.99,
+      "source": "autopedya_official"
     },
     "Aktif Şarj": {
       "ac": 9.15,
@@ -118,9 +118,9 @@
     },
     "Beefull": {
       "ac": 9.9,
-      "dc": 12.99,
-      "dcMax": 12.99,
-      "source": "epdk_daily"
+      "dc": 13.99,
+      "dcMax": 13.99,
+      "source": "autopedya_official"
     },
     "Biogreen": {
       "ac": 9.5,
@@ -154,9 +154,9 @@
     },
     "CV Charging": {
       "ac": 9.99,
-      "dc": 9.99,
+      "dc": 13.49,
       "dcMax": 13.49,
-      "source": "sarjfiyatlari"
+      "source": "autopedya_official"
     },
     "Carbonage": {
       "ac": 9.49,
@@ -177,16 +177,16 @@
       "source": "epdk_daily"
     },
     "CheckPoint": {
-      "ac": 6.49,
-      "dc": 8.99,
-      "dcMax": 8.99,
-      "source": "epdk_daily"
+      "ac": 7.89,
+      "dc": 9.49,
+      "dcMax": 9.49,
+      "source": "official_checkpoint"
     },
     "D-Charge": {
-      "ac": 9.4,
-      "dc": 12.99,
-      "dcMax": 12.99,
-      "source": "epdk_daily"
+      "ac": 10.9,
+      "dc": 14.9,
+      "dcMax": 14.9,
+      "source": "autopedya_official"
     },
     "Dgdoğuşgıda": {
       "ac": 9.49,
@@ -222,7 +222,7 @@
       "ac": 9.79,
       "dc": 13.79,
       "dcMax": 13.79,
-      "source": "epdk_daily"
+      "source": "sarjfiyatlari"
     },
     "Ecobox": {
       "ac": 9.6,
@@ -268,15 +268,15 @@
     },
     "Electrise": {
       "ac": 8.5,
-      "dc": 10,
-      "dcMax": 10,
-      "source": "epdk_daily"
+      "dc": 11.0,
+      "dcMax": 11.0,
+      "source": "sarjfiyatlari"
     },
     "EnYakıt": {
       "ac": null,
       "dc": 14.9,
       "dcMax": 14.9,
-      "source": "epdk_daily"
+      "source": "autopedya_official"
     },
     "Energy Chargıng": {
       "ac": 9.99,
@@ -294,7 +294,7 @@
       "ac": 9.9,
       "dc": 12.5,
       "dcMax": 12.5,
-      "source": "sarjfiyatlari"
+      "source": "autopedya_official"
     },
     "Epsıs": {
       "ac": 9.9,
@@ -324,7 +324,7 @@
       "ac": 9.9,
       "dc": 13.5,
       "dcMax": 13.5,
-      "source": "epdk_daily"
+      "source": "enucuzsarj"
     },
     "Fast-go": {
       "ac": 9.49,
@@ -343,6 +343,12 @@
       "dc": null,
       "dcMax": null,
       "source": "epdk_daily"
+    },
+    "FixCharge": {
+      "ac": 9.98,
+      "dc": 14.98,
+      "dcMax": 14.98,
+      "source": "autopedya_official"
     },
     "Fixcharge": {
       "ac": 9.95,
@@ -372,7 +378,7 @@
       "ac": 9.99,
       "dc": 12.99,
       "dcMax": 12.99,
-      "source": "epdk_daily"
+      "source": "sarjfiyatlari"
     },
     "GEL DOL": {
       "ac": 9.99,
@@ -430,9 +436,9 @@
     },
     "Hızzlan Charge": {
       "ac": 9.99,
-      "dc": null,
-      "dcMax": null,
-      "source": "epdk_daily"
+      "dc": 12.99,
+      "dcMax": 12.99,
+      "source": "autopedya_official"
     },
     "I-şarj": {
       "ac": 9.98,
@@ -456,7 +462,7 @@
       "ac": 9.15,
       "dc": 11.65,
       "dcMax": 11.65,
-      "source": "epdk_daily"
+      "source": "autopedya_official"
     },
     "KES": {
       "ac": 11,
@@ -486,7 +492,7 @@
       "ac": 9.99,
       "dc": 13.49,
       "dcMax": 13.49,
-      "source": "epdk_daily"
+      "source": "sarjfiyatlari"
     },
     "Magicline": {
       "ac": 9.9,
@@ -522,7 +528,7 @@
       "ac": 9.5,
       "dc": 12.5,
       "dcMax": 12.5,
-      "source": "epdk_daily"
+      "source": "sarjfiyatlari"
     },
     "Mks-şarj": {
       "ac": 9.49,
@@ -540,7 +546,7 @@
       "ac": 10.5,
       "dc": 13.49,
       "dcMax": 13.49,
-      "source": "sarjfiyatlari"
+      "source": "autopedya_official"
     },
     "Multı Force": {
       "ac": 10.5,
@@ -582,13 +588,13 @@
       "ac": 9.9,
       "dc": 13.9,
       "dcMax": 13.9,
-      "source": "epdk_daily"
+      "source": "autopedya_official"
     },
     "Obişarj": {
       "ac": 10.99,
       "dc": 15.95,
       "dcMax": 15.95,
-      "source": "epdk_daily"
+      "source": "autopedya_official"
     },
     "Odeon Şarj": {
       "ac": 9.89,
@@ -600,7 +606,7 @@
       "ac": 9.99,
       "dc": 13.5,
       "dcMax": 13.5,
-      "source": "epdk_daily"
+      "source": "autopedya_official"
     },
     "Onlıfe": {
       "ac": 9.49,
@@ -615,16 +621,16 @@
       "source": "epdk_daily"
     },
     "OtoPriz": {
-      "ac": 9.9,
-      "dc": 13.9,
+      "ac": 7.92,
+      "dc": 9.73,
       "dcMax": 13.9,
-      "source": "epdk_daily"
+      "source": "sarjfiyatlari"
     },
     "Otojet": {
-      "ac": 10.49,
-      "dc": 13.99,
-      "dcMax": 13.99,
-      "source": "epdk_daily"
+      "ac": 10.99,
+      "dc": 15.49,
+      "dcMax": 15.49,
+      "source": "autopedya_official"
     },
     "Ovolt": {
       "ac": 9.99,
@@ -633,10 +639,10 @@
       "source": "official_ovolt"
     },
     "Petrol Ofisi": {
-      "ac": 8.49,
-      "dc": 10.99,
-      "dcMax": 10.99,
-      "source": "epdk_daily"
+      "ac": 8.99,
+      "dc": 11.99,
+      "dcMax": 11.99,
+      "source": "autopedya_official"
     },
     "Pilstop": {
       "ac": 9.95,
@@ -657,10 +663,10 @@
       "source": "epdk_daily"
     },
     "Plug&Drive": {
-      "ac": 8.99,
+      "ac": 9.99,
       "dc": 12.99,
       "dcMax": 12.99,
-      "source": "epdk_daily"
+      "source": "sarjfiyatlari"
     },
     "Pluginn": {
       "ac": 8.5,
@@ -711,10 +717,10 @@
       "source": "epdk_daily"
     },
     "RHG Enertürk": {
-      "ac": 10.99,
-      "dc": 14.49,
-      "dcMax": 14.49,
-      "source": "epdk_daily"
+      "ac": 8.25,
+      "dc": 13.5,
+      "dcMax": 13.5,
+      "source": "autopedya_official"
     },
     "Royal": {
       "ac": 9.9,
@@ -732,13 +738,13 @@
       "ac": 10.99,
       "dc": 15.99,
       "dcMax": 15.99,
-      "source": "epdk_daily"
+      "source": "sarjfiyatlari"
     },
     "Sepaş": {
-      "ac": 8.99,
-      "dc": 10.99,
-      "dcMax": 10.99,
-      "source": "epdk_daily"
+      "ac": 9.9,
+      "dc": 12.9,
+      "dcMax": 12.9,
+      "source": "autopedya_official"
     },
     "Sharz": {
       "ac": 9.49,
@@ -750,7 +756,7 @@
       "ac": 10.99,
       "dc": 10.99,
       "dcMax": 16.99,
-      "source": "sarjfiyatlari"
+      "source": "autopedya_official"
     },
     "Solargıze": {
       "ac": 9.99,
@@ -759,10 +765,10 @@
       "source": "epdk_daily"
     },
     "SolarŞarj": {
-      "ac": 10.89,
-      "dc": 13.89,
-      "dcMax": 13.89,
-      "source": "epdk_daily"
+      "ac": 12.99,
+      "dc": 16.49,
+      "dcMax": 16.49,
+      "source": "sarjfiyatlari"
     },
     "Solinved": {
       "ac": 9.99,
@@ -801,10 +807,10 @@
       "source": "epdk_daily"
     },
     "Tedy": {
-      "ac": 8.9,
-      "dc": 12.9,
+      "ac": 9.9,
+      "dc": 9.9,
       "dcMax": 12.9,
-      "source": "epdk_daily"
+      "source": "sarjfiyatlari"
     },
     "Telligrup": {
       "ac": 6.5,
@@ -819,10 +825,10 @@
       "source": "enucuzsarj"
     },
     "Toger": {
-      "ac": 9.39,
-      "dc": 11.39,
-      "dcMax": 11.39,
-      "source": "epdk_daily"
+      "ac": 9.9,
+      "dc": 13.39,
+      "dcMax": 13.39,
+      "source": "sarjfiyatlari"
     },
     "Tora Şarj": {
       "ac": 9.99,
@@ -838,15 +844,15 @@
     },
     "Trugo": {
       "ac": 9.95,
-      "dc": 14.98,
+      "dc": 12.0,
       "dcMax": 14.98,
-      "source": "epdk_daily"
+      "source": "autopedya_official"
     },
     "Tunçmatik": {
       "ac": 10.99,
-      "dc": 15.99,
-      "dcMax": 15.99,
-      "source": "epdk_daily"
+      "dc": 15.49,
+      "dcMax": 15.49,
+      "source": "sarjfiyatlari"
     },
     "Turuncu Mühendislik": {
       "ac": 9,
@@ -882,7 +888,7 @@
       "ac": 11.49,
       "dc": 16.49,
       "dcMax": 16.49,
-      "source": "epdk_daily"
+      "source": "autopedya_official"
     },
     "Varr TM": {
       "ac": 9.9,
@@ -906,7 +912,7 @@
       "ac": 9.5,
       "dc": 12.4,
       "dcMax": 12.4,
-      "source": "epdk_daily"
+      "source": "autopedya_official"
     },
     "Volti": {
       "ac": 9.99,
@@ -918,7 +924,7 @@
       "ac": 9.9,
       "dc": 12.9,
       "dcMax": 12.9,
-      "source": "epdk_daily"
+      "source": "enucuzsarj"
     },
     "Voltup": {
       "ac": 7.8,
@@ -933,10 +939,10 @@
       "source": "sarjfiyatlari"
     },
     "WAT Mobilite": {
-      "ac": 10.99,
-      "dc": 14.49,
+      "ac": 9.99,
+      "dc": 11.99,
       "dcMax": 14.49,
-      "source": "epdk_daily"
+      "source": "autopedya_official"
     },
     "Windmark": {
       "ac": 8.9,
@@ -951,10 +957,10 @@
       "source": "official_zes"
     },
     "Zeplin": {
-      "ac": 8.5,
-      "dc": 10.3,
-      "dcMax": 10.3,
-      "source": "epdk_daily"
+      "ac": 9.5,
+      "dc": 12.0,
+      "dcMax": 12.0,
+      "source": "autopedya_official"
     },
     "Çelikler Enerji": {
       "ac": 8.99,
@@ -978,7 +984,7 @@
       "ac": 9.99,
       "dc": 12.99,
       "dcMax": 12.99,
-      "source": "sarjfiyatlari"
+      "source": "autopedya_official"
     },
     "ŞarjOn": {
       "ac": 9.99,

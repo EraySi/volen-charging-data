@@ -1,22 +1,27 @@
 {
   "name": "Volen Turkey EV Charging Dataset",
-  "generatedAtUtc": "2027-01-01T08:24:29Z",
+  "generatedAtUtc": "2027-01-01T08:44:29Z",
   "epdkUpdatedAt": "2026-12-31",
-  "elapsedSeconds": 23.48,
+  "elapsedSeconds": 22.35,
   "totals": {
     "provinces": 81,
-    "stations": 12956,
-    "pricedStations": 12533,
-    "pricedPercent": 96.74
+    "stations": 12954,
+    "pricedStations": 12535,
+    "pricedPercent": 96.77
   },
   "sources": {
     "official_direct": {
       "brands": [
         "Astor",
+        "CheckPoint",
         "Ovolt",
         "ZES"
       ],
-      "count": 3
+      "count": 4
+    },
+    "autopedya_official": {
+      "tariffs": 26,
+      "updated": "2027-01-01T07:00:20+03:00"
     },
     "esarjradar_epdk": {
       "stations": 12518,
@@ -25,9 +30,9 @@
     },
     "osm_overpass": {
       "fetched": 816,
-      "matched": 378,
-      "added": 438,
-      "mirror": "https://maps.mail.ru/osm/tools/overpass/api/interpreter"
+      "matched": 380,
+      "added": 436,
+      "mirror": "https://overpass.kumi.systems/api/interpreter"
     },
     "enucuzsarj": {
       "tariffs": 9
@@ -400,7 +405,7 @@
     {
       "slug": "tekirdag",
       "city": "Tekirdağ",
-      "count": 203
+      "count": 201
     },
     {
       "slug": "tokat",
