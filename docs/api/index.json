@@ -1,24 +1,24 @@
 {
   "name": "Volen Turkey EV Charging Dataset",
-  "generatedAtUtc": "2026-12-31T01:41:04Z",
-  "epdkUpdatedAt": "2026-12-30",
-  "elapsedSeconds": 30.96,
+  "generatedAtUtc": "2027-01-01T01:53:05Z",
+  "epdkUpdatedAt": "2026-12-31",
+  "elapsedSeconds": 6.13,
   "totals": {
     "provinces": 81,
-    "stations": 12959,
-    "pricedStations": 12536,
-    "pricedPercent": 96.74
+    "stations": 12518,
+    "pricedStations": 12274,
+    "pricedPercent": 98.05
   },
   "sources": {
     "esarjradar_epdk": {
-      "stations": 12522,
-      "updated": "2026-12-30"
+      "stations": 12518,
+      "updated": "2026-12-31"
     },
     "osm_overpass": {
-      "fetched": 814,
-      "matched": 377,
-      "added": 437,
-      "mirror": "https://maps.mail.ru/osm/tools/overpass/api/interpreter"
+      "fetched": 0,
+      "matched": 0,
+      "added": 0,
+      "mirror": null
     },
     "sarjfiyatlari": {
       "tariffs": 52
@@ -31,17 +31,17 @@
     {
       "slug": "adana",
       "city": "Adana",
-      "count": 209
+      "count": 205
     },
     {
       "slug": "adiyaman",
       "city": "Adıyaman",
-      "count": 31
+      "count": 29
     },
     {
       "slug": "afyonkarahisar",
       "city": "Afyonkarahisar",
-      "count": 172
+      "count": 165
     },
     {
       "slug": "agri",
@@ -56,17 +56,17 @@
     {
       "slug": "amasya",
       "city": "Amasya",
-      "count": 53
+      "count": 52
     },
     {
       "slug": "ankara",
       "city": "Ankara",
-      "count": 1210
+      "count": 1170
     },
     {
       "slug": "antalya",
       "city": "Antalya",
-      "count": 821
+      "count": 795
     },
     {
       "slug": "ardahan",
@@ -76,27 +76,27 @@
     {
       "slug": "artvin",
       "city": "Artvin",
-      "count": 26
+      "count": 25
     },
     {
       "slug": "aydin",
       "city": "Aydın",
-      "count": 217
+      "count": 214
     },
     {
       "slug": "balikesir",
       "city": "Balıkesir",
-      "count": 329
+      "count": 313
     },
     {
       "slug": "bartin",
       "city": "Bartın",
-      "count": 22
+      "count": 21
     },
     {
       "slug": "batman",
       "city": "Batman",
-      "count": 66
+      "count": 58
     },
     {
       "slug": "bayburt",
@@ -106,7 +106,7 @@
     {
       "slug": "bilecik",
       "city": "Bilecik",
-      "count": 38
+      "count": 37
     },
     {
       "slug": "bingol",
@@ -116,32 +116,32 @@
     {
       "slug": "bitlis",
       "city": "Bitlis",
-      "count": 23
+      "count": 22
     },
     {
       "slug": "bolu",
       "city": "Bolu",
-      "count": 109
+      "count": 105
     },
     {
       "slug": "burdur",
       "city": "Burdur",
-      "count": 45
+      "count": 44
     },
     {
       "slug": "bursa",
       "city": "Bursa",
-      "count": 592
+      "count": 577
     },
     {
       "slug": "canakkale",
       "city": "Çanakkale",
-      "count": 163
+      "count": 161
     },
     {
       "slug": "cankiri",
       "city": "Çankırı",
-      "count": 40
+      "count": 39
     },
     {
       "slug": "corum",
@@ -151,7 +151,7 @@
     {
       "slug": "denizli",
       "city": "Denizli",
-      "count": 232
+      "count": 227
     },
     {
       "slug": "diyarbakir",
@@ -161,42 +161,42 @@
     {
       "slug": "duzce",
       "city": "Düzce",
-      "count": 98
+      "count": 93
     },
     {
       "slug": "edirne",
       "city": "Edirne",
-      "count": 92
+      "count": 85
     },
     {
       "slug": "elazig",
       "city": "Elazığ",
-      "count": 69
+      "count": 68
     },
     {
       "slug": "erzincan",
       "city": "Erzincan",
-      "count": 23
+      "count": 22
     },
     {
       "slug": "erzurum",
       "city": "Erzurum",
-      "count": 74
+      "count": 73
     },
     {
       "slug": "eskisehir",
       "city": "Eskişehir",
-      "count": 142
+      "count": 137
     },
     {
       "slug": "gaziantep",
       "city": "Gaziantep",
-      "count": 124
+      "count": 119
     },
     {
       "slug": "giresun",
       "city": "Giresun",
-      "count": 59
+      "count": 58
     },
     {
       "slug": "gumushane",
@@ -211,7 +211,7 @@
     {
       "slug": "hatay",
       "city": "Hatay",
-      "count": 77
+      "count": 74
     },
     {
       "slug": "igdir",
@@ -221,27 +221,27 @@
     {
       "slug": "isparta",
       "city": "Isparta",
-      "count": 81
+      "count": 77
     },
     {
       "slug": "istanbul",
       "city": "İstanbul",
-      "count": 2493
+      "count": 2424
     },
     {
       "slug": "izmir",
       "city": "İzmir",
-      "count": 585
+      "count": 569
     },
     {
       "slug": "kahramanmaras",
       "city": "Kahramanmaraş",
-      "count": 96
+      "count": 94
     },
     {
       "slug": "karabuk",
       "city": "Karabük",
-      "count": 41
+      "count": 40
     },
     {
       "slug": "karaman",
@@ -261,7 +261,7 @@
     {
       "slug": "kayseri",
       "city": "Kayseri",
-      "count": 363
+      "count": 352
     },
     {
       "slug": "kilis",
@@ -271,57 +271,57 @@
     {
       "slug": "kirikkale",
       "city": "Kırıkkale",
-      "count": 43
+      "count": 40
     },
     {
       "slug": "kirklareli",
       "city": "Kırklareli",
-      "count": 59
+      "count": 53
     },
     {
       "slug": "kirsehir",
       "city": "Kırşehir",
-      "count": 28
+      "count": 25
     },
     {
       "slug": "kocaeli",
       "city": "Kocaeli",
-      "count": 325
+      "count": 320
     },
     {
       "slug": "konya",
       "city": "Konya",
-      "count": 290
+      "count": 280
     },
     {
       "slug": "kutahya",
       "city": "Kütahya",
-      "count": 79
+      "count": 78
     },
     {
       "slug": "malatya",
       "city": "Malatya",
-      "count": 142
+      "count": 141
     },
     {
       "slug": "manisa",
       "city": "Manisa",
-      "count": 193
+      "count": 186
     },
     {
       "slug": "mardin",
       "city": "Mardin",
-      "count": 67
+      "count": 62
     },
     {
       "slug": "mersin",
       "city": "Mersin",
-      "count": 230
+      "count": 220
     },
     {
       "slug": "mugla",
       "city": "Muğla",
-      "count": 443
+      "count": 423
     },
     {
       "slug": "mus",
@@ -331,12 +331,12 @@
     {
       "slug": "nevsehir",
       "city": "Nevşehir",
-      "count": 142
+      "count": 135
     },
     {
       "slug": "nigde",
       "city": "Niğde",
-      "count": 40
+      "count": 39
     },
     {
       "slug": "ordu",
@@ -346,27 +346,27 @@
     {
       "slug": "osmaniye",
       "city": "Osmaniye",
-      "count": 33
+      "count": 32
     },
     {
       "slug": "rize",
       "city": "Rize",
-      "count": 60
+      "count": 59
     },
     {
       "slug": "sakarya",
       "city": "Sakarya",
-      "count": 229
+      "count": 221
     },
     {
       "slug": "samsun",
       "city": "Samsun",
-      "count": 173
+      "count": 169
     },
     {
       "slug": "sanliurfa",
       "city": "Şanlıurfa",
-      "count": 78
+      "count": 77
     },
     {
       "slug": "siirt",
@@ -376,22 +376,22 @@
     {
       "slug": "sinop",
       "city": "Sinop",
-      "count": 26
+      "count": 25
     },
     {
       "slug": "sirnak",
       "city": "Şırnak",
-      "count": 20
+      "count": 19
     },
     {
       "slug": "sivas",
       "city": "Sivas",
-      "count": 93
+      "count": 89
     },
     {
       "slug": "tekirdag",
       "city": "Tekirdağ",
-      "count": 203
+      "count": 166
     },
     {
       "slug": "tokat",
@@ -401,27 +401,27 @@
     {
       "slug": "trabzon",
       "city": "Trabzon",
-      "count": 158
+      "count": 157
     },
     {
       "slug": "tunceli",
       "city": "Tunceli",
-      "count": 11
+      "count": 10
     },
     {
       "slug": "usak",
       "city": "Uşak",
-      "count": 46
+      "count": 38
     },
     {
       "slug": "van",
       "city": "Van",
-      "count": 59
+      "count": 56
     },
     {
       "slug": "yalova",
       "city": "Yalova",
-      "count": 91
+      "count": 73
     },
     {
       "slug": "yozgat",
@@ -431,7 +431,7 @@
     {
       "slug": "zonguldak",
       "city": "Zonguldak",
-      "count": 57
+      "count": 55
     }
   ]
 }
