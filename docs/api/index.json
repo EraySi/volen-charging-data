@@ -1,8 +1,8 @@
 {
   "name": "Volen Turkey EV Charging Dataset",
-  "generatedAtUtc": "2027-01-01T08:18:18Z",
+  "generatedAtUtc": "2027-01-01T08:24:29Z",
   "epdkUpdatedAt": "2026-12-31",
-  "elapsedSeconds": 18.92,
+  "elapsedSeconds": 23.48,
   "totals": {
     "provinces": 81,
     "stations": 12956,
@@ -10,8 +10,17 @@
     "pricedPercent": 96.74
   },
   "sources": {
+    "official_direct": {
+      "brands": [
+        "Astor",
+        "Ovolt",
+        "ZES"
+      ],
+      "count": 3
+    },
     "esarjradar_epdk": {
       "stations": 12518,
+      "tariffs": 152,
       "updated": "2026-12-31"
     },
     "osm_overpass": {
@@ -20,11 +29,11 @@
       "added": 438,
       "mirror": "https://maps.mail.ru/osm/tools/overpass/api/interpreter"
     },
-    "sarjfiyatlari": {
-      "tariffs": 0
-    },
     "enucuzsarj": {
-      "tariffs": 8
+      "tariffs": 9
+    },
+    "sarjfiyatlari": {
+      "tariffs": 52
     }
   },
   "provinces": [
