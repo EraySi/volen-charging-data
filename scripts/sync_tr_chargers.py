@@ -1,16 +1,17 @@
 #!/usr/bin/env python3
 """
 Volen EV Charging Data — Daily Multi-Source Sync Pipeline
-Runs once a day via GitHub Actions (06:00 TR / 03:00 UTC) and publishes
+Runs once a day via GitHub Actions (07:30 TR / 04:30 UTC) and publishes
 normalized, deduplicated, price-enriched Turkey charging station JSON files
 under docs/api/ for GitHub Pages CDN consumption.
 
-Tariff Priority Chain (ensures il/*.json and tariffs.json are 100% consistent):
-  1. Direct official operator endpoints/pages (Astor Echargo API, ZES, Ovolt)
-  2. eŞarjRadar Open API (EPDK daily registry across all 81 provinces)
-  3. enucuzsarj.com/operatorler (fills EPDK-null brands like Tesla SC, Sharz.net)
-  4. sarjfiyatlari.com.tr (last-resort fallback for remaining null brands like Shell)
-  5. Previous day's tariffs.json ONLY for brands that are still null
+Tariff Priority Chain (freshest official sources ALWAYS win; il/*.json & tariffs.json match 100%):
+  1. Direct official operator APIs/pages (Astor Echargo API, CheckPoint, ZES, Ovolt)
+  2. autopedya.com.tr/data/sarj-fiyatlari.json (26 major operators crawled daily at 07:00 TR from official pages)
+  3. enucuzsarj.com/operatorler (Tesla SC, Sharz.net, Eşarj, Voltrun, etc.)
+  4. sarjfiyatlari.com.tr/guncel-sarj-fiyatlari (52 mid-size operators)
+  5. eŞarjRadar Open API (EPDK long-tail fallback for ~100 remaining small/local operators)
+  6. Previous day's tariffs.json ONLY for brands still null
 """
 
 import concurrent.futures
@@ -118,9 +119,16 @@ def normalize_operator(raw_op, fallback_name=""):
         ("SolarŞarj", ["solarşarj", "solarsarj"]),
         ("CheckPoint", ["checkpoint"]),
         ("Elaris", ["elaris"]),
-        ("Epsis", ["epsis"]),
+        ("Epsis", ["epsis", "epsıs"]),
         ("Voltgo", ["voltgo"]),
         ("360° Enerji", ["360°", "360 enerji"]),
+        ("Obişarj", ["obişarj", "obisarj"]),
+        ("Multiforce", ["multiforce"]),
+        ("CV Charging", ["cv charging"]),
+        ("Vale", ["vale şarj", "vale sarj", "vale"]),
+        ("FixCharge", ["fixcharge"]),
+        ("Hızzlan Charge", ["hızzlan", "hizzlan", "n'drive"]),
+        ("Şarj Mahal", ["şarj mahal", "sarj mahal", "charge mahal"]),
     ]
     for canonical, patterns in rules:
         for p in patterns:
@@ -252,7 +260,36 @@ def fetch_official_tariffs():
     return official
 
 
-# --- SECONDARY TARIFF SOURCES (for EPDK-null brands only) ---
+# --- PRIORITY 2: AUTOPEDYA DAILY OFFICIAL OPERATOR CRAWL (26 MAJOR BRANDS AT 07:00 TR) ---
+
+def fetch_autopedya():
+    """Machine-readable daily official tariff JSON (updated 07:00 TR daily)."""
+    raw = http_get("https://autopedya.com.tr/data/sarj-fiyatlari.json", timeout=20)
+    doc = json.loads(raw)
+    tariffs = {}
+    for o in doc.get("operatorler", []):
+        if o.get("durum") and o.get("durum") != "taze":
+            continue
+        op = normalize_operator(o.get("ad") or o.get("id"))
+        if op == "Diğer":
+            continue
+        ac_obj = o.get("ac") or {}
+        dc_obj = o.get("dc") or {}
+        ac_min = ac_obj.get("min") if isinstance(ac_obj.get("min"), (int, float)) else None
+        dc_min = dc_obj.get("min") if isinstance(dc_obj.get("min"), (int, float)) else None
+        dc_max = dc_obj.get("max") if isinstance(dc_obj.get("max"), (int, float)) else dc_min
+        if ac_min is None and dc_min is None:
+            continue
+        tariffs[op] = {
+            "ac": round(float(ac_min), 2) if ac_min is not None else None,
+            "dc": round(float(dc_min), 2) if dc_min is not None else None,
+            "dcMax": round(float(dc_max), 2) if dc_max is not None else None,
+            "source": "autopedya_official",
+        }
+    return doc.get("guncelleme"), tariffs
+
+
+# --- SECONDARY TARIFF SOURCES ---
 
 def fetch_enucuzsarj():
     """Full operator comparison table at enucuzsarj.com/operatorler."""
@@ -409,10 +446,18 @@ def main():
         print(f"[ERROR] Too few provinces fetched ({len(provinces_raw)}). Aborting.", file=sys.stderr)
         sys.exit(1)
 
-    # 2. Fetch Priority 1 direct official operator tariffs (Astor, ZES, Ovolt)
+    # 2. Fetch Priority 1 direct official operator tariffs (Astor, CheckPoint, ZES, Ovolt)
     official_tariffs = fetch_official_tariffs()
 
-    # 3. Collect Priority 2 EPDK daily tariffs from provinces_raw
+    # 3. Fetch Priority 2 autopedya daily official crawl (26 major brands verified at 07:00 TR)
+    autopedya_updated = None
+    autopedya_tariffs = {}
+    try:
+        autopedya_updated, autopedya_tariffs = fetch_autopedya()
+    except Exception as err:
+        print(f"[WARN] autopedya failed: {err}", file=sys.stderr)
+
+    # 4. Collect EPDK long-tail tariffs from provinces_raw
     epdk_tariffs = {}
     for pinfo in provinces_raw.values():
         for s in pinfo["items"]:
@@ -425,7 +470,7 @@ def main():
             if op not in epdk_tariffs:
                 epdk_tariffs[op] = {"ac": ac_p, "dc": dc_p, "dcMax": dc_p, "source": "epdk_daily"}
 
-    # 4. Fetch Priority 3 (enucuzsarj.com/operatorler) & Priority 4 (sarjfiyatlari.com.tr)
+    # 5. Fetch Priority 3 (enucuzsarj.com/operatorler) & Priority 4 (sarjfiyatlari.com.tr)
     eu_tariffs = {}
     sf_tariffs = {}
     try:
@@ -440,10 +485,10 @@ def main():
 
     prev_tariffs = load_previous_tariffs()
 
-    # Build final unified tariff map in strict priority order:
-    #   official > epdk_daily > enucuzsarj > sarjfiyatlari > previous cache
+    # Build final unified tariff map in strict freshness priority (later layers override earlier):
+    #   previous cache < epdk_daily (long tail) < sarjfiyatlari < enucuzsarj < autopedya (26 official) < official_direct (4 live APIs/pages)
     final_tariffs = {}
-    for layer in (prev_tariffs, sf_tariffs, eu_tariffs, epdk_tariffs, official_tariffs):
+    for layer in (prev_tariffs, epdk_tariffs, sf_tariffs, eu_tariffs, autopedya_tariffs, official_tariffs):
         for op, val in layer.items():
             if val and (val.get("ac") is not None or val.get("dc") is not None):
                 final_tariffs[op] = {
@@ -671,6 +716,7 @@ def main():
         },
         "sources": {
             "official_direct": {"brands": sorted(official_tariffs.keys()), "count": len(official_tariffs)},
+            "autopedya_official": {"tariffs": len(autopedya_tariffs), "updated": autopedya_updated},
             "esarjradar_epdk": {"stations": epdk_total, "tariffs": len(epdk_tariffs), "updated": epdk_updated},
             "osm_overpass": {"fetched": len(osm_els), "matched": osm_matched, "added": osm_added, "mirror": osm_mirror},
             "enucuzsarj": {"tariffs": len(eu_tariffs)},
