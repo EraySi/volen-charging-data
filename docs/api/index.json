@@ -1,12 +1,12 @@
 {
   "name": "Volen Turkey EV Charging Dataset",
-  "generatedAtUtc": "2027-01-01T08:44:29Z",
-  "epdkUpdatedAt": "2026-12-31",
-  "elapsedSeconds": 22.35,
+  "generatedAtUtc": "2027-01-01T16:21:09Z",
+  "epdkUpdatedAt": "2027-01-01",
+  "elapsedSeconds": 24.58,
   "totals": {
     "provinces": 81,
-    "stations": 12954,
-    "pricedStations": 12535,
+    "stations": 12955,
+    "pricedStations": 12536,
     "pricedPercent": 96.77
   },
   "sources": {
@@ -24,15 +24,15 @@
       "updated": "2027-01-01T07:00:20+03:00"
     },
     "esarjradar_epdk": {
-      "stations": 12518,
+      "stations": 12519,
       "tariffs": 152,
-      "updated": "2026-12-31"
+      "updated": "2027-01-01"
     },
     "osm_overpass": {
       "fetched": 816,
       "matched": 380,
       "added": 436,
-      "mirror": "https://overpass.kumi.systems/api/interpreter"
+      "mirror": "https://maps.mail.ru/osm/tools/overpass/api/interpreter"
     },
     "enucuzsarj": {
       "tariffs": 9
@@ -330,7 +330,7 @@
     {
       "slug": "mersin",
       "city": "Mersin",
-      "count": 230
+      "count": 231
     },
     {
       "slug": "mugla",
