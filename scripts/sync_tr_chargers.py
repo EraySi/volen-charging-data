@@ -222,12 +222,26 @@ def fetch_official_ovolt():
     return {"ac": ac, "dc": dc, "dcMax": dc_max, "source": "official_ovolt"}
 
 
+def fetch_official_checkpoint():
+    """Official CheckPoint pricing page (checkpoint.com.tr/fiyatlandirma)."""
+    html = http_get("https://checkpoint.com.tr/fiyatlandirma", timeout=15)
+    clean = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html))
+    dc_m = re.search(r"DC\s+Hızlı\s+Şarj[^0-9]{0,30}(?:120[–-]240\s*kW\s*)?(\d+[.,]\d+)\s*(?:₺|TL)", clean, re.I)
+    ac_m = re.search(r"AC\s+Şarj[^0-9]{0,30}(?:11[–-]22\s*kW\s*)?(\d+[.,]\d+)\s*(?:₺|TL)", clean, re.I)
+    ac = float(ac_m.group(1).replace(",", ".")) if ac_m else None
+    dc = float(dc_m.group(1).replace(",", ".")) if dc_m else None
+    if ac is None and dc is None:
+        return None
+    return {"ac": ac, "dc": dc, "dcMax": dc, "source": "official_checkpoint"}
+
+
 def fetch_official_tariffs():
     official = {}
     for op, fn in [
         ("Astor", fetch_official_astor),
         ("ZES", fetch_official_zes),
         ("Ovolt", fetch_official_ovolt),
+        ("CheckPoint", fetch_official_checkpoint),
     ]:
         try:
             res = fn()
