@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
 """
 Volen EV Charging Data — Daily Multi-Source Sync Pipeline
-Runs once a day via GitHub Actions (03:00 TR / 00:00 UTC) and publishes
+Runs once a day via GitHub Actions (06:00 TR / 03:00 UTC) and publishes
 normalized, deduplicated, price-enriched Turkey charging station JSON files
 under docs/api/ for GitHub Pages CDN consumption.
 
-Sources:
-  1. eŞarjRadar Open API (EPDK licensed registry, 81 provinces)
-  2. OpenStreetMap Overpass API (1 query for Turkey — new stations + opening_hours)
-  3. sarjfiyatlari.com.tr (1 query — fills null-price brands like Astor, Shell, Tesla)
-  4. enucuzsarj.com (1 query — fills Sharz.net & cross-checks top operators)
+Tariff Priority Chain (ensures il/*.json and tariffs.json are 100% consistent):
+  1. Direct official operator endpoints/pages (Astor Echargo API, ZES, Ovolt)
+  2. eŞarjRadar Open API (EPDK daily registry across all 81 provinces)
+  3. enucuzsarj.com/operatorler (fills EPDK-null brands like Tesla SC, Sharz.net)
+  4. sarjfiyatlari.com.tr (last-resort fallback for remaining null brands like Shell)
+  5. Previous day's tariffs.json ONLY for brands that are still null
 """
 
 import concurrent.futures
@@ -27,15 +28,18 @@ import urllib.request
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 API_DIR = os.path.join(ROOT_DIR, "docs", "api")
 IL_DIR = os.path.join(API_DIR, "il")
-UA = "Mozilla/5.0 (compatible; VolenChargingSync/1.0; +https://github.com/EraySi/volen-charging-data)"
+UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
 
 
-def http_get(url, data=None, timeout=20):
-    req = urllib.request.Request(
-        url,
-        data=data,
-        headers={"User-Agent": UA, "Accept": "application/json, text/html, */*"},
-    )
+def http_get(url, data=None, headers=None, timeout=20):
+    h = {
+        "User-Agent": UA,
+        "Accept": "application/json, text/html, */*",
+        "Accept-Language": "tr-TR,tr;q=0.9,en;q=0.8",
+    }
+    if headers:
+        h.update(headers)
+    req = urllib.request.Request(url, data=data, headers=h)
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return r.read().decode("utf-8", errors="ignore")
 
@@ -158,6 +162,115 @@ def load_previous_tariffs():
         return {}
 
 
+# --- PRIORITY 1: DIRECT OFFICIAL OPERATOR TARIFF SOURCES ---
+
+def fetch_official_astor():
+    """Official Astor Şarj live tariff API used by astorsarj.com.tr."""
+    body = http_get(
+        "https://map-api.echargo.com/api/app/tariff/summary",
+        headers={
+            "Origin": "https://astorsarj.com.tr",
+            "Referer": "https://astorsarj.com.tr/",
+            "X-Requested-With": "XMLHttpRequest",
+        },
+        timeout=15,
+    )
+    doc = json.loads(body)
+    bands = (doc.get("result") or {}).get("bands") or []
+    ac = None
+    dc = None
+    dc_max = None
+    for b in bands:
+        ct = b.get("currentType")
+        en = b.get("energy") or {}
+        mn, mx = en.get("min"), en.get("max")
+        if ct == 1 and isinstance(mn, (int, float)):
+            ac = round(float(mn), 2)
+        elif ct == 2 and isinstance(mn, (int, float)):
+            dc = round(float(mn), 2)
+            dc_max = round(float(mx), 2) if isinstance(mx, (int, float)) else dc
+    if ac is None and dc is None:
+        return None
+    return {"ac": ac, "dc": dc, "dcMax": dc_max or dc, "source": "official_astor"}
+
+
+def fetch_official_zes():
+    """Official ZES pricing page (zes.net/fiyatlar)."""
+    html = http_get("https://zes.net/fiyatlar", timeout=15)
+    clean = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html))
+    dc_m = re.search(r"DC\s+şarjda\s+(\d+[.,]\d+)\s*[–-]\s*(\d+[.,]\d+)\s*TL", clean, re.I)
+    ac_m = re.search(r"AC\s+şarjda\s+(\d+[.,]\d+)\s*TL", clean, re.I)
+    ac = float(ac_m.group(1).replace(",", ".")) if ac_m else None
+    dc = float(dc_m.group(1).replace(",", ".")) if dc_m else None
+    dc_max = float(dc_m.group(2).replace(",", ".")) if dc_m else dc
+    if ac is None and dc is None:
+        return None
+    return {"ac": ac, "dc": dc, "dcMax": dc_max, "source": "official_zes"}
+
+
+def fetch_official_ovolt():
+    """Official Ovolt homepage tariff block (ovolt.com.tr)."""
+    html = http_get("https://ovolt.com.tr/", timeout=15)
+    clean = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html))
+    ac_m = re.search(r"AC\s+Tarife\s+(\d+[.,]\d+)\s*TL", clean, re.I)
+    dc_m = re.search(r"DC\s+Tarife\s+(\d+[.,]\d+)\s*TL\s*-\s*(\d+[.,]\d+)\s*TL", clean, re.I)
+    ac = float(ac_m.group(1).replace(",", ".")) if ac_m else None
+    dc = float(dc_m.group(1).replace(",", ".")) if dc_m else None
+    dc_max = float(dc_m.group(2).replace(",", ".")) if dc_m else dc
+    if ac is None and dc is None:
+        return None
+    return {"ac": ac, "dc": dc, "dcMax": dc_max, "source": "official_ovolt"}
+
+
+def fetch_official_tariffs():
+    official = {}
+    for op, fn in [
+        ("Astor", fetch_official_astor),
+        ("ZES", fetch_official_zes),
+        ("Ovolt", fetch_official_ovolt),
+    ]:
+        try:
+            res = fn()
+            if res:
+                official[op] = res
+        except Exception as err:
+            print(f"[WARN] Official tariff fetch failed for {op}: {err}", file=sys.stderr)
+    return official
+
+
+# --- SECONDARY TARIFF SOURCES (for EPDK-null brands only) ---
+
+def fetch_enucuzsarj():
+    """Full operator comparison table at enucuzsarj.com/operatorler."""
+    raw = http_get("https://enucuzsarj.com/operatorler", timeout=20)
+    rows = re.findall(r"<tr[^>]*>(.*?)</tr>", raw, re.S)
+    tariffs = {}
+    for r in rows:
+        cells = [
+            html_lib.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", c)).strip())
+            for c in re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", r, re.S)
+        ]
+        if len(cells) < 3 or cells[0] == "Operatör":
+            continue
+        # Stop at the occupancy-fee (TL/dk) table
+        if "TL/dk" in " ".join(cells) or "Doğrulandı" in cells[0]:
+            break
+        op = normalize_operator(cells[0])
+        if op == "Diğer":
+            continue
+        ac_min, _ = parse_price_range(cells[1])
+        dc_min, dc_max = parse_price_range(cells[2])
+        if ac_min is None and dc_min is None:
+            continue
+        tariffs[op] = {
+            "ac": ac_min,
+            "dc": dc_min,
+            "dcMax": dc_max,
+            "source": "enucuzsarj",
+        }
+    return tariffs
+
+
 def fetch_sarjfiyatlari():
     raw = http_get("https://sarjfiyatlari.com.tr/guncel-sarj-fiyatlari", timeout=20)
     rows = re.findall(r"<tr[^>]*>(.*?)</tr>", raw, re.S)
@@ -187,33 +300,6 @@ def fetch_sarjfiyatlari():
             "dcMax": dc_max,
             "source": "sarjfiyatlari",
         }
-    return tariffs
-
-
-def fetch_enucuzsarj():
-    raw = http_get("https://enucuzsarj.com/", timeout=20)
-    rows = re.findall(r"<tr[^>]*>(.*?)</tr>", raw, re.S)
-    tariffs = {}
-    for r in rows:
-        cells = [
-            html_lib.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", c)).strip())
-            for c in re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", r, re.S)
-        ]
-        if len(cells) < 4 or cells[0] == "#":
-            continue
-        op_raw = re.sub(r"\s+En ucuz$", "", cells[1]).strip()
-        op = normalize_operator(op_raw)
-        if op == "Diğer":
-            continue
-        pmin, pmax = parse_price_range(cells[3])
-        if pmin is None:
-            continue
-        entry = tariffs.setdefault(op, {"ac": None, "dc": None, "dcMax": None, "source": "enucuzsarj"})
-        if "AC" in cells[2].upper():
-            entry["ac"] = pmin
-        elif "DC" in cells[2].upper():
-            entry["dc"] = pmin
-            entry["dcMax"] = pmax
     return tariffs
 
 
@@ -303,44 +389,59 @@ def main():
     t0 = time.time()
     now_utc = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
-    # 1. Fetch EPDK / eŞarjRadar (primary backbone)
+    # 1. Fetch EPDK / eŞarjRadar (primary station backbone + EPDK daily prices)
     epdk_updated, provinces_raw = fetch_esarjradar_all()
     if len(provinces_raw) < 60:
-        print(f"[ERROR] Too few provinces fetched ({len(provinces_raw)}). Aborting to keep previous dataset intact.", file=sys.stderr)
+        print(f"[ERROR] Too few provinces fetched ({len(provinces_raw)}). Aborting.", file=sys.stderr)
         sys.exit(1)
 
-    # 2. Fetch tariff enrichers (with previous tariffs fallback if a site blocks cloud IP)
-    prev_tariffs = load_previous_tariffs()
-    merged_tariffs = dict(prev_tariffs)
-    sf_count = 0
-    eu_count = 0
+    # 2. Fetch Priority 1 direct official operator tariffs (Astor, ZES, Ovolt)
+    official_tariffs = fetch_official_tariffs()
 
-    try:
-        sf = fetch_sarjfiyatlari()
-        sf_count = len(sf)
-        for op, val in sf.items():
-            merged_tariffs[op] = val
-    except Exception as err:
-        print(f"[WARN] sarjfiyatlari failed (using fallback cache): {err}", file=sys.stderr)
+    # 3. Collect Priority 2 EPDK daily tariffs from provinces_raw
+    epdk_tariffs = {}
+    for pinfo in provinces_raw.values():
+        for s in pinfo["items"]:
+            f = s.get("fiyat") or {}
+            ac_p = f.get("ac") if isinstance(f.get("ac"), (int, float)) else None
+            dc_p = f.get("dc") if isinstance(f.get("dc"), (int, float)) else None
+            if ac_p is None and dc_p is None:
+                continue
+            op = normalize_operator(s.get("operator"), s.get("ad"))
+            if op not in epdk_tariffs:
+                epdk_tariffs[op] = {"ac": ac_p, "dc": dc_p, "dcMax": dc_p, "source": "epdk_daily"}
 
+    # 4. Fetch Priority 3 (enucuzsarj.com/operatorler) & Priority 4 (sarjfiyatlari.com.tr)
+    eu_tariffs = {}
+    sf_tariffs = {}
     try:
-        eu = fetch_enucuzsarj()
-        eu_count = len(eu)
-        for op, val in eu.items():
-            if op not in merged_tariffs:
-                merged_tariffs[op] = val
-            else:
-                if merged_tariffs[op].get("ac") is None and val.get("ac") is not None:
-                    merged_tariffs[op]["ac"] = val["ac"]
-                if merged_tariffs[op].get("dc") is None and val.get("dc") is not None:
-                    merged_tariffs[op]["dc"] = val["dc"]
-                    merged_tariffs[op]["dcMax"] = val.get("dcMax") or val["dc"]
+        eu_tariffs = fetch_enucuzsarj()
     except Exception as err:
         print(f"[WARN] enucuzsarj failed: {err}", file=sys.stderr)
 
-    # 3. Build province station records & spatial dedup index
+    try:
+        sf_tariffs = fetch_sarjfiyatlari()
+    except Exception as err:
+        print(f"[WARN] sarjfiyatlari failed: {err}", file=sys.stderr)
+
+    prev_tariffs = load_previous_tariffs()
+
+    # Build final unified tariff map in strict priority order:
+    #   official > epdk_daily > enucuzsarj > sarjfiyatlari > previous cache
+    final_tariffs = {}
+    for layer in (prev_tariffs, sf_tariffs, eu_tariffs, epdk_tariffs, official_tariffs):
+        for op, val in layer.items():
+            if val and (val.get("ac") is not None or val.get("dc") is not None):
+                final_tariffs[op] = {
+                    "ac": val.get("ac"),
+                    "dc": val.get("dc"),
+                    "dcMax": val.get("dcMax") if val.get("dcMax") is not None else val.get("dc"),
+                    "source": val.get("source", "unknown"),
+                }
+
+    # 5. Build province station records using final_tariffs so stations & tariffs.json match 100%
     all_records = []
-    grid = {}  # (lat_bin, lng_bin) -> list of indices
+    grid = {}
     province_centroids = {}
 
     def add_grid(idx, lat, lng):
@@ -381,25 +482,24 @@ def main():
             has_dc = any("CCS" in c.upper() or "CHADEMO" in c.upper() for c in connectors) or max_kw >= 25
             has_ac = any("TYPE2" in c.upper() or "AC" in c.upper() for c in connectors) or not has_dc
 
-            f = s.get("fiyat") or {}
-            ac_p = f.get("ac") if isinstance(f.get("ac"), (int, float)) else None
-            dc_p = f.get("dc") if isinstance(f.get("dc"), (int, float)) else None
-            dc_max = dc_p
-            p_src = "epdk_daily" if (ac_p is not None or dc_p is not None) else "none"
-
-            # Record EPDK operator tariff into merged_tariffs for OSM stations too
-            if p_src == "epdk_daily" and op not in merged_tariffs:
-                merged_tariffs[op] = {"ac": ac_p, "dc": dc_p, "dcMax": dc_p, "source": "epdk_daily"}
-
             sources = ["esarjradar_epdk"]
-            if p_src == "none" and op in merged_tariffs:
-                t = merged_tariffs[op]
-                if t.get("ac") is not None or t.get("dc") is not None:
-                    ac_p = t.get("ac")
-                    dc_p = t.get("dc")
-                    dc_max = t.get("dcMax") or dc_p
+            t = final_tariffs.get(op)
+            if t and (t.get("ac") is not None or t.get("dc") is not None):
+                ac_p = t.get("ac")
+                dc_p = t.get("dc")
+                dc_max = t.get("dcMax") if t.get("dcMax") is not None else dc_p
+                t_src = t.get("source", "epdk_daily")
+                if t_src == "epdk_daily":
+                    p_src = "epdk_daily"
+                else:
                     p_src = "tariff_enriched"
-                    sources.append(t.get("source", "tariff"))
+                    if t_src not in sources:
+                        sources.append(t_src)
+            else:
+                ac_p = None
+                dc_p = None
+                dc_max = None
+                p_src = "none"
 
             rec = {
                 "id": f"epdk-{s['epdkNo']}" if s.get("epdkNo") else f"tr-{slug}-{idx_in_city}",
@@ -433,7 +533,7 @@ def main():
         if lats:
             province_centroids[slug] = (city, sum(lats) / len(lats), sum(lngs) / len(lngs))
 
-    # 4. Merge OSM Overpass (optional non-fatal enricher)
+    # 6. Merge OSM Overpass (optional non-fatal enricher)
     osm_els, osm_mirror = fetch_osm_turkey()
     osm_matched = 0
     osm_added = 0
@@ -458,11 +558,9 @@ def main():
                 if sk not in rec["connectors"]:
                     rec["connectors"].append(sk)
         else:
-            # Skip unnamed generic OSM nodes with unknown operator to keep map noise-free
             if op == "Diğer" and name == "Şarj İstasyonu":
                 continue
             osm_added += 1
-            # Assign nearest Turkish province centroid
             best_slug, best_city, best_d = None, "", 1e9
             for sl, (cname, clat, clng) in province_centroids.items():
                 d = (float(lat) - clat) ** 2 + (float(lng) - clng) ** 2
@@ -475,7 +573,7 @@ def main():
 
             has_dc = any("CCS" in c.upper() or "CHADEMO" in c.upper() for c in sockets) or max_kw >= 25
             has_ac = any("TYPE2" in c.upper() or "AC" in c.upper() for c in sockets) or not has_dc
-            t = merged_tariffs.get(op)
+            t = final_tariffs.get(op)
             ac_p = t.get("ac") if t else None
             dc_p = t.get("dc") if t else None
             dc_max = (t.get("dcMax") or dc_p) if t else None
@@ -513,7 +611,7 @@ def main():
             all_records.append(rec)
             add_grid(gidx, rec["lat"], rec["lng"])
 
-    # 5. Group by province and write compact CDN JSON files
+    # 7. Group by province and write compact CDN JSON files
     os.makedirs(IL_DIR, exist_ok=True)
     by_slug = {}
     for rec in all_records:
@@ -540,8 +638,8 @@ def main():
 
     tariffs_doc = {
         "generatedAtUtc": now_utc,
-        "count": len(merged_tariffs),
-        "tariffs": merged_tariffs,
+        "count": len(final_tariffs),
+        "tariffs": dict(sorted(final_tariffs.items(), key=lambda kv: kv[0])),
     }
     with open(os.path.join(API_DIR, "tariffs.json"), "w", encoding="utf-8") as fp:
         json.dump(tariffs_doc, fp, ensure_ascii=False, indent=2)
@@ -558,10 +656,11 @@ def main():
             "pricedPercent": round(priced_total * 100 / max(1, len(all_records)), 2),
         },
         "sources": {
-            "esarjradar_epdk": {"stations": epdk_total, "updated": epdk_updated},
+            "official_direct": {"brands": sorted(official_tariffs.keys()), "count": len(official_tariffs)},
+            "esarjradar_epdk": {"stations": epdk_total, "tariffs": len(epdk_tariffs), "updated": epdk_updated},
             "osm_overpass": {"fetched": len(osm_els), "matched": osm_matched, "added": osm_added, "mirror": osm_mirror},
-            "sarjfiyatlari": {"tariffs": sf_count},
-            "enucuzsarj": {"tariffs": eu_count},
+            "enucuzsarj": {"tariffs": len(eu_tariffs)},
+            "sarjfiyatlari": {"tariffs": len(sf_tariffs)},
         },
         "provinces": province_index,
     }
@@ -572,6 +671,7 @@ def main():
         "generatedAtUtc": now_utc,
         "totals": index_doc["totals"],
         "sources": index_doc["sources"],
+        "official_tariffs": official_tariffs,
         "elapsedSeconds": index_doc["elapsedSeconds"],
     }, ensure_ascii=False, indent=2))
 
