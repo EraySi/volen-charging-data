@@ -1,8 +1,8 @@
 {
   "name": "Volen Turkey EV Charging Dataset",
-  "generatedAtUtc": "2027-01-01T07:47:53Z",
+  "generatedAtUtc": "2027-01-01T08:18:18Z",
   "epdkUpdatedAt": "2026-12-31",
-  "elapsedSeconds": 11.62,
+  "elapsedSeconds": 18.92,
   "totals": {
     "provinces": 81,
     "stations": 12956,
