@@ -1,13 +1,13 @@
 {
   "name": "Volen Turkey EV Charging Dataset",
-  "generatedAtUtc": "2027-01-01T16:21:09Z",
+  "generatedAtUtc": "2027-01-02T01:56:51Z",
   "epdkUpdatedAt": "2027-01-01",
-  "elapsedSeconds": 24.58,
+  "elapsedSeconds": 18.38,
   "totals": {
     "provinces": 81,
-    "stations": 12955,
+    "stations": 12956,
     "pricedStations": 12536,
-    "pricedPercent": 96.77
+    "pricedPercent": 96.76
   },
   "sources": {
     "official_direct": {
@@ -20,8 +20,8 @@
       "count": 4
     },
     "autopedya_official": {
-      "tariffs": 26,
-      "updated": "2027-01-01T07:00:20+03:00"
+      "tariffs": 21,
+      "updated": "2027-01-02T00:16:04+03:00"
     },
     "esarjradar_epdk": {
       "stations": 12519,
@@ -29,9 +29,9 @@
       "updated": "2027-01-01"
     },
     "osm_overpass": {
-      "fetched": 816,
+      "fetched": 817,
       "matched": 380,
-      "added": 436,
+      "added": 437,
       "mirror": "https://maps.mail.ru/osm/tools/overpass/api/interpreter"
     },
     "enucuzsarj": {
@@ -300,7 +300,7 @@
     {
       "slug": "kocaeli",
       "city": "Kocaeli",
-      "count": 325
+      "count": 326
     },
     {
       "slug": "konya",

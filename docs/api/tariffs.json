@@ -1,5 +1,5 @@
 {
-  "generatedAtUtc": "2027-01-01T16:21:09Z",
+  "generatedAtUtc": "2027-01-02T01:56:51Z",
   "count": 172,
   "tariffs": {
     "360° Enerji": {
@@ -588,13 +588,13 @@
       "ac": 9.9,
       "dc": 13.9,
       "dcMax": 13.9,
-      "source": "autopedya_official"
+      "source": "sarjfiyatlari"
     },
     "Obişarj": {
       "ac": 10.99,
       "dc": 15.95,
       "dcMax": 15.95,
-      "source": "autopedya_official"
+      "source": "sarjfiyatlari"
     },
     "Odeon Şarj": {
       "ac": 9.89,
@@ -720,7 +720,7 @@
       "ac": 8.25,
       "dc": 13.5,
       "dcMax": 13.5,
-      "source": "autopedya_official"
+      "source": "sarjfiyatlari"
     },
     "Royal": {
       "ac": 9.9,
@@ -756,7 +756,7 @@
       "ac": 10.99,
       "dc": 10.99,
       "dcMax": 16.99,
-      "source": "autopedya_official"
+      "source": "sarjfiyatlari"
     },
     "Solargıze": {
       "ac": 9.99,
@@ -888,7 +888,7 @@
       "ac": 11.49,
       "dc": 16.49,
       "dcMax": 16.49,
-      "source": "autopedya_official"
+      "source": "sarjfiyatlari"
     },
     "Varr TM": {
       "ac": 9.9,
